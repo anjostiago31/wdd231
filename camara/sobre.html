@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="estilos/sobre.css">
 
     <script src="scripts/menu.js" defer></script>
+    <script type="module" src="scripts/sobre.js"></script>
 </head>
 
 <body>
@@ -69,6 +70,14 @@
     <!-- CONTEÚDO PRINCIPAL -->
     <main>
 
+        <!-- MENSAGEM DE ÚLTIMA VISITA -->
+        <aside class="pagina-conteudo visita"
+               aria-label="Informações de visita">
+
+            <p id="mensagem-visita" role="status"></p>
+
+        </aside>
+
         <!-- APRESENTAÇÃO -->
         <section class="sobre-introducao">
 
@@ -81,7 +90,7 @@
                     no interior do estado de São Paulo.
                 </p>
 
-                <img src="imagens/imagem_area.png"
+                <img src="imagens/imagem_aerea.webp"
                      alt="Vista panorâmica da cidade de Garça"
                      width="1200"
                      height="600">
@@ -140,8 +149,8 @@
                 <h2>Garça em Números</h2>
 
                 <p>
-                    Conheça algumas informações sobre
-
+                    Conheça algumas informações sobre o município
+                    de Garça.
                 </p>
 
                 <div class="cards">
@@ -151,7 +160,7 @@
                         <h3>População</h3>
 
                         <p class="numero-destaque">
-                            43.051 habitantes 
+                            43.051 habitantes
                         </p>
 
                         <p>
@@ -268,7 +277,7 @@
 
         </section>
 
-        <!-- PONTOS TURÍSTICOS -->
+        <!-- PONTOS DE INTERESSE -->
         <section class="turismo">
 
             <div class="pagina-conteudo">
@@ -282,65 +291,13 @@
                     da comunidade.
                 </p>
 
-                <div class="galeria">
+                <!-- CARTÕES GERADOS DINAMICAMENTE -->
+                <div class="galeria" id="pontos-interesse"></div>
 
-                    <figure>
-
-                        <img src="imagens/lago_artificial.jpg"
-                             alt="Lago Artificial de Garça"
-                             loading="lazy"
-                             width="600"
-                             height="400">
-
-                        <figcaption>
-                            Lago Artificial de Garça
-                        </figcaption>
-
-                    </figure>
-
-                    <figure>
-
-                        <img src="imagens/foto_bosque.jpg"
-                             alt="Área verde do Bosque Municipal de Garça"
-                             loading="lazy"
-                             width="600"
-                             height="400">
-
-                        <figcaption>
-                            Bosque Municipal
-                        </figcaption>
-
-                    </figure>
-
-                    <figure>
-
-                        <img src="imagens/foto_cerejeiras.webp"
-                             alt="Cerejeiras em Garça"
-                             loading="lazy"
-                             width="600"
-                             height="400">
-
-                        <figcaption>
-                            Cerejeiras de Garça
-                        </figcaption>
-
-                    </figure>
-
-                    <figure>
-
-                        <img src="imagens/centro_garca.jpg"
-                             alt="Região central de Garça"
-                             loading="lazy"
-                             width="600"
-                             height="400">
-
-                        <figcaption>
-                            Centro da Cidade
-                        </figcaption>
-
-                    </figure>
-
-                </div>
+                <noscript>
+                    Ative o JavaScript para visualizar
+                    os pontos de interesse.
+                </noscript>
 
             </div>
 
@@ -421,6 +378,25 @@
             </a>
 
         </section>
+
+        <!-- MODAL DOS PONTOS DE INTERESSE -->
+        <dialog id="modal-ponto" aria-labelledby="modal-titulo">
+
+            <h2 id="modal-titulo"></h2>
+
+            <p id="modal-descricao"></p>
+
+            <address id="modal-endereco"></address>
+
+            <form method="dialog">
+
+                <button type="submit">
+                    Fechar
+                </button>
+
+            </form>
+
+        </dialog>
 
     </main>
 

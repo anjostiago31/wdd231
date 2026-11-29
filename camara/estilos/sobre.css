@@ -1,13 +1,40 @@
 /* Câmara de Comércio de Garça | sobre.css */
+/* WDD231 - S05 | Mobile First */
 
-/* CORES DAS SEÇÕES */
+/* ========================================
+   CORES DAS SEÇÕES
+======================================== */
+
 .sobre-introducao,
 .dados-cidade,
 .turismo {
     background-color: var(--cinza-claro);
 }
 
-/* INTRODUÇÃO */
+/* ========================================
+   MENSAGEM DE ÚLTIMA VISITA
+======================================== */
+
+.pagina-conteudo.visita {
+    max-width: 1200px;
+    margin: 1.5rem auto;
+    padding: 1rem 1.5rem;
+    background-color: var(--azul-aviso);
+    border-left: 5px solid var(--azul-secundario);
+    border-radius: var(--borda);
+    color: var(--azul-principal);
+}
+
+.visita p {
+    margin: 0;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* ========================================
+   INTRODUÇÃO
+======================================== */
+
 .sobre-introducao {
     text-align: center;
 }
@@ -23,21 +50,29 @@
 }
 
 .sobre-introducao img {
+    display: block;
     width: 100%;
+    height: auto;
     max-height: 500px;
     object-fit: cover;
     border-radius: var(--borda);
     box-shadow: var(--sombra);
 }
 
-/* HISTÓRIA */
+/* ========================================
+   HISTÓRIA
+======================================== */
+
 .historia p {
     max-width: 900px;
-    margin-bottom: 1.5rem;
-    text-align: justify;
+    margin: 0 auto 1.5rem;
+    text-align: left;
 }
 
-/* DADOS DEMOGRÁFICOS */
+/* ========================================
+   DADOS DEMOGRÁFICOS
+======================================== */
+
 .numero-destaque {
     font-size: 1.6rem;
     font-weight: bold;
@@ -55,29 +90,412 @@
     text-decoration: underline;
 }
 
-/* GALERIA */
-.galeria {
+/* ========================================
+   PONTOS DE INTERESSE
+======================================== */
+
+.turismo .pagina-conteudo {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0;
+}
+
+.turismo h2 {
+    text-align: center;
+}
+
+.turismo .pagina-conteudo > p {
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+
+/* ========================================
+   GALERIA - TELAS PEQUENAS
+   320px a 640px
+======================================== */
+
+#pontos-interesse {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-areas:
+        "ponto1"
+        "ponto2"
+        "ponto3"
+        "ponto4"
+        "ponto5"
+        "ponto6"
+        "ponto7"
+        "ponto8";
+
     gap: 1.5rem;
     margin-top: 2rem;
 }
 
-.galeria figure {
-    background-color: var(--branco);
-    border-radius: var(--borda);
-    overflow: hidden;
-    box-shadow: var(--sombra);
+/* ÁREAS NOMEADAS DOS OITO CARTÕES */
+
+#pontos-interesse > :nth-child(1) {
+    grid-area: ponto1;
 }
 
-.galeria img {
+#pontos-interesse > :nth-child(2) {
+    grid-area: ponto2;
+}
+
+#pontos-interesse > :nth-child(3) {
+    grid-area: ponto3;
+}
+
+#pontos-interesse > :nth-child(4) {
+    grid-area: ponto4;
+}
+
+#pontos-interesse > :nth-child(5) {
+    grid-area: ponto5;
+}
+
+#pontos-interesse > :nth-child(6) {
+    grid-area: ponto6;
+}
+
+#pontos-interesse > :nth-child(7) {
+    grid-area: ponto7;
+}
+
+#pontos-interesse > :nth-child(8) {
+    grid-area: ponto8;
+}
+
+/* ========================================
+   CARTÕES - TELAS PEQUENAS
+======================================== */
+
+.ponto-card {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-areas:
+        "titulo"
+        "imagem"
+        "endereco"
+        "descricao"
+        "botao";
+
+    gap: 1rem;
+    min-width: 0;
+    padding: 1.25rem;
+
+    background-color: var(--branco);
+    border: 1px solid var(--cinza-medio);
+    border-radius: var(--borda);
+    box-shadow: var(--sombra);
+
+    overflow-wrap: anywhere;
+}
+
+/* TÍTULO */
+
+.ponto-card h2 {
+    grid-area: titulo;
+
+    margin: 0;
+    font-size: 1.3rem;
+    text-align: left;
+    color: var(--azul-principal);
+}
+
+/* FIGURA */
+
+.ponto-card figure {
+    grid-area: imagem;
+
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    border-radius: var(--borda);
+    box-shadow: none;
+}
+
+/* IMAGEM */
+
+.ponto-card figure img {
+    display: block;
+
     width: 100%;
-    height: 250px;
+    height: auto;
+    aspect-ratio: 3 / 2;
+
     object-fit: cover;
 }
 
-.galeria figcaption {
-    padding: 1rem;
+/* ENDEREÇO */
+
+.ponto-card address {
+    grid-area: endereco;
+
+    font-size: 0.9rem;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--azul-secundario);
+}
+
+/* DESCRIÇÃO */
+
+.ponto-card p {
+    grid-area: descricao;
+
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--cinza-escuro);
+}
+
+/* BOTÃO SAIBA MAIS */
+
+.ponto-card button {
+    grid-area: botao;
+
+    width: 100%;
+    min-height: 44px;
+    padding: 0.75rem 1.25rem;
+
+    border: none;
+    border-radius: var(--borda);
+
+    background-color: var(--azul-principal);
+    color: var(--branco);
+
+    font-weight: 600;
     text-align: center;
-    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s ease;
+}
+
+.ponto-card button:hover {
+    background-color: var(--azul-secundario);
+}
+
+.ponto-card button:focus-visible {
+    outline: 3px solid var(--azul-secundario);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   MODAL - SAIBA MAIS
+======================================== */
+
+#modal-ponto {
+    position: fixed;
+    inset: 0;
+
+    width: calc(100% - 2rem);
+    max-width: 550px;
+    max-height: 85vh;
+
+    margin: auto;
+    padding: 2rem;
+
+    overflow-y: auto;
+
+    background-color: var(--branco);
+    color: var(--cinza-escuro);
+
+    border: none;
+    border-radius: var(--borda);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+#modal-ponto::backdrop {
+    background-color: rgba(0, 0, 0, 0.65);
+}
+
+#modal-titulo {
+    margin-bottom: 1.25rem;
+    font-size: 1.5rem;
     color: var(--azul-principal);
+}
+
+#modal-descricao {
+    margin-bottom: 1.25rem;
+    line-height: 1.7;
+}
+
+#modal-endereco {
+    margin-bottom: 1.5rem;
+    font-style: normal;
+    font-weight: 600;
+    color: var(--azul-secundario);
+}
+
+#modal-ponto form {
+    display: flex;
+    justify-content: flex-end;
+}
+
+#modal-ponto button {
+    min-height: 44px;
+    padding: 0.75rem 1.5rem;
+
+    border: none;
+    border-radius: var(--borda);
+
+    background-color: var(--azul-principal);
+    color: var(--branco);
+
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#modal-ponto button:hover {
+    background-color: var(--azul-secundario);
+}
+
+/* ========================================
+   TELAS MÉDIAS
+   641px a 1024px
+======================================== */
+
+@media screen and (min-width: 641px) {
+
+    #pontos-interesse {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "ponto1"
+            "ponto2"
+            "ponto3"
+            "ponto4"
+            "ponto5"
+            "ponto6"
+            "ponto7"
+            "ponto8";
+    }
+
+    .ponto-card {
+        grid-template-columns:
+            minmax(0, 2fr)
+            minmax(0, 3fr);
+
+        grid-template-areas:
+            "titulo titulo"
+            "imagem endereco"
+            "imagem descricao"
+            "botao botao";
+
+        align-items: start;
+        gap: 1rem;
+    }
+
+    .ponto-card figure {
+        align-self: start;
+    }
+
+    .ponto-card h2 {
+        font-size: 1.4rem;
+    }
+
+    .ponto-card button {
+        align-self: end;
+    }
+
+    .pagina-conteudo.visita {
+        margin: 1.5rem auto;
+        width: calc(100% - 3rem);
+    }
+}
+
+/* ========================================
+   TELAS GRANDES
+   1025px ou superior
+======================================== */
+
+@media screen and (min-width: 1025px) {
+
+    #pontos-interesse {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        grid-template-areas:
+            "ponto1 ponto2"
+            "ponto3 ponto4"
+            "ponto5 ponto6"
+            "ponto7 ponto8";
+
+        gap: 2rem;
+    }
+
+    .ponto-card {
+        grid-template-columns:
+            minmax(0, 2fr)
+            minmax(0, 3fr);
+
+        grid-template-rows:
+            auto
+            auto
+            1fr
+            auto;
+
+        grid-template-areas:
+            "titulo titulo"
+            "imagem endereco"
+            "imagem descricao"
+            "botao botao";
+
+        padding: 1.5rem;
+    }
+
+    .ponto-card h2 {
+        font-size: 1.35rem;
+    }
+
+    .ponto-card figure {
+        align-self: start;
+    }
+
+    .ponto-card button {
+        align-self: end;
+    }
+}
+
+/* ========================================
+   EFEITO NAS IMAGENS
+   Somente telas não móveis com mouse
+======================================== */
+
+@media screen and (min-width: 641px)
+    and (hover: hover)
+    and (pointer: fine) {
+
+    .ponto-card figure img {
+        transition:
+            transform 0.4s ease,
+            filter 0.4s ease;
+    }
+
+    .ponto-card figure:hover img {
+        transform: scale(1.08);
+        filter: brightness(1.1) saturate(1.15);
+    }
+}
+
+/* ========================================
+   ACESSIBILIDADE
+   PREFERÊNCIA POR MOVIMENTO REDUZIDO
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ponto-card figure img,
+    .ponto-card button {
+        transition: none;
+    }
+
+    .ponto-card figure:hover img {
+        transform: none;
+    }
 }
