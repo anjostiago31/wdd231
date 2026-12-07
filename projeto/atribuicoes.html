@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça as fontes de dados, recursos tecnológicos e atribuições utilizados no desenvolvimento do portal meteorológico Tempo SP.">
+    <meta name="author" content="Tiago dos Anjos de Oliveira">
+    <meta name="theme-color" content="#0f2742">
+
+    <title>Atribuições | Tempo SP</title>
+
+    <!-- FAVICON -->
+
+    <link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
+
+    <!-- URL CANÔNICA -->
+
+    <link rel="canonical" href="https://anjostiago31.github.io/wdd231/projeto/atribuicoes.html">
+
+    <!-- OPEN GRAPH -->
+
+    <meta property="og:title" content="Atribuições | Tempo SP">
+    <meta property="og:description" content="Conheça as fontes de informações e os recursos utilizados no portal meteorológico Tempo SP.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Tempo SP">
+    <meta property="og:url" content="https://anjostiago31.github.io/wdd231/projeto/atribuicoes.html">
+    <meta property="og:image" content="https://anjostiago31.github.io/wdd231/projeto/imagens/og-image.webp">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Tempo SP - Portal Meteorológico do Estado de São Paulo">
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- ARQUIVOS CSS -->
+
+    <link rel="stylesheet" href="estilos/base.css">
+    <link rel="stylesheet" href="estilos/maior.css">
+    <link rel="stylesheet" href="estilos/atribuicoes.css">
+
+    <!-- ARQUIVOS JAVASCRIPT -->
+
+    <script src="scripts/menu.js" defer></script>
+    <script src="scripts/ultima_modificacao.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ACESSIBILIDADE -->
+
+    <a class="pular-conteudo" href="#conteudo">
+        Ir para o conteúdo
+    </a>
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+        <div class="cabecalho-container">
+
+            <a href="index.html" class="marca">
+
+                <img
+                    src="imagens/logo.svg"
+                    alt=""
+                    width="64"
+                    height="64">
+
+                <div class="marca-texto">
+
+                    <span class="nome-site">
+                        Tempo SP
+                    </span>
+
+                    <span class="descricao-site">
+                        Portal Meteorológico
+                    </span>
+
+                </div>
+
+            </a>
+
+            <!-- MENU MOBILE -->
+
+            <button
+                id="botao-menu"
+                class="botao-menu"
+                type="button"
+                aria-label="Abrir menu de navegação"
+                aria-expanded="false"
+                aria-controls="navegacao">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <!-- NAVEGAÇÃO -->
+
+            <nav
+                id="navegacao"
+                aria-label="Navegação principal">
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">Início</a>
+                    </li>
+
+                    <li>
+                        <a href="previsao.html">Previsão</a>
+                    </li>
+
+                    <li>
+                        <a href="radar.html">Radar</a>
+                    </li>
+
+                    <li>
+                        <a href="radar.html#mapa">Mapa</a>
+                    </li>
+
+                    <li>
+                        <a href="sobre.html">Sobre</a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main id="conteudo" class="container atribuicoes">
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="atribuicoes-apresentacao">
+
+            <h1>Atribuições e fontes de informações</h1>
+
+            <p>
+                Esta página apresenta os créditos das fontes de dados,
+                recursos tecnológicos e serviços externos utilizados
+                no desenvolvimento do portal meteorológico Tempo SP.
+            </p>
+
+            <p>
+                O projeto reconhece a contribuição das instituições,
+                organizações e comunidades responsáveis pela
+                disponibilização desses recursos.
+            </p>
+
+        </section>
+
+        <!-- FONTES METEOROLÓGICAS -->
+
+        <section class="atribuicoes-secao">
+
+            <h2>Fontes meteorológicas</h2>
+
+            <div class="atribuicao-item">
+
+                <h3>Open-Meteo</h3>
+
+                <p>
+                    API utilizada para consultar as condições
+                    meteorológicas atuais e as previsões do tempo
+                    para os municípios do estado de São Paulo.
+                </p>
+
+                <a
+                    href="https://open-meteo.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    Acessar Open-Meteo
+
+                </a>
+
+            </div>
+
+            <div class="atribuicao-item">
+
+                <h3>RainViewer</h3>
+
+                <p>
+                    Serviço utilizado para disponibilizar imagens
+                    de radar meteorológico e visualizar áreas
+                    de precipitação.
+                </p>
+
+                <a
+                    href="https://www.rainviewer.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    Acessar RainViewer
+
+                </a>
+
+            </div>
+
+            <div class="atribuicao-item">
+
+                <h3>IPMet/Unesp</h3>
+
+                <p>
+                    Centro de Meteorologia de Bauru da Universidade
+                    Estadual Paulista, utilizado como referência
+                    complementar de monitoramento meteorológico.
+                </p>
+
+                <a
+                    href="https://www.ipmetradar.com.br/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    Acessar IPMet/Unesp
+
+                </a>
+
+            </div>
+
+            <div class="atribuicao-item">
+
+                <h3>Instituto Nacional de Meteorologia — INMET</h3>
+
+                <p>
+                    Instituição oficial utilizada como referência
+                    para informações, avisos e alertas meteorológicos.
+                </p>
+
+                <a
+                    href="https://portal.inmet.gov.br/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    Acessar INMET
+
+                </a>
+
+            </div>
+
+            <div class="atribuicao-item">
+
+                <h3>Defesa Civil do Estado de São Paulo</h3>
+
+                <p>
+                    Fonte institucional de orientações preventivas,
+                    informações de segurança e alertas relacionados
+                    a situações de risco.
+                </p>
+
+                <a
+                    href="https://www.defesacivil.sp.gov.br/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    Acessar Defesa Civil
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- DADOS GEOGRÁFICOS -->
+
+        <section class="atribuicoes-secao">
+
+            <h2>Dados geográficos e cartográficos</h2>
+
+            <div class="atribuicao-item">
+
+                <h3>Instituto Brasileiro de Geografia e Estatística — IBGE</h3>
+
+                <p>
+                    Referência institucional para informações
+                    territoriais e identificação dos municípios
+                    brasileiros.
+                </p>
+
+                <a
+                    href="https://www.ibge.gov.br/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    Acessar IBGE
+
+                </a>
+
+            </div>
+
+            <div class="atribuicao-item">
+
+                <h3>OpenStreetMap</h3>
+
+                <p>
+                    Dados cartográficos utilizados na representação
+                    geográfica dos mapas interativos do portal.
+                </p>
+
+                <p>
+                    &copy; Colaboradores do OpenStreetMap.
+                    Dados disponibilizados sob a licença
+                    Open Database License (ODbL).
+                </p>
+
+                <a
+                    href="https://www.openstreetmap.org/copyright"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    Direitos autorais e licença
+
+                </a>
+
+            </div>
+
+            <div class="atribuicao-item">
+
+                <h3>Municípios Brasileiros</h3>
+
+                <p>
+                    Repositório de dados geográficos dos municípios
+                    brasileiros, disponibilizado por Kelvin S.
+                    no GitHub.
+                </p>
+
+                <a
+                    href="https://github.com/kelvins/municipios-brasileiros"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    Acessar repositório
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- RECURSOS TECNOLÓGICOS -->
+
+        <section class="atribuicoes-secao">
+
+            <h2>Recursos tecnológicos</h2>
+
+            <div class="atribuicao-item">
+
+                <h3>Leaflet</h3>
+
+                <p>
+                    Biblioteca JavaScript de código aberto utilizada
+                    para a visualização de mapas interativos e
+                    camadas de informações geográficas.
+                </p>
+
+                <p>
+                    Disponibilizada sob a licença BSD de duas cláusulas.
+                </p>
+
+                <a
+                    href="https://leafletjs.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    Acessar Leaflet
+
+                </a>
+
+            </div>
+
+            <div class="atribuicao-item">
+
+                <h3>Google Fonts</h3>
+
+                <p>
+                    Serviço de disponibilização das fontes
+                    tipográficas Montserrat e Roboto, utilizadas
+                    na identidade visual e no conteúdo do portal.
+                </p>
+
+                <a
+                    href="https://fonts.google.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    Acessar Google Fonts
+
+                </a>
+
+            </div>
+
+            <div class="atribuicao-item">
+
+                <h3>GitHub Pages</h3>
+
+                <p>
+                    Plataforma utilizada para hospedagem e
+                    publicação do projeto Tempo SP.
+                </p>
+
+                <a
+                    href="https://pages.github.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+
+                    Acessar GitHub Pages
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- DESENVOLVIMENTO -->
+
+        <section class="atribuicoes-secao">
+
+            <h2>Desenvolvimento do projeto</h2>
+
+            <p>
+                O Tempo SP é um projeto acadêmico desenvolvido
+                por Tiago dos Anjos de Oliveira para a disciplina
+                WDD231, vinculada à BYU-Idaho e ao programa
+                BYU-Pathway Worldwide.
+            </p>
+
+            <p>
+                O portal possui finalidade educacional e informativa,
+                reunindo informações meteorológicas e geográficas
+                provenientes de diferentes fontes.
+            </p>
+
+        </section>
+
+        <!-- AVISO LEGAL -->
+
+        <section class="atribuicoes-secao atribuicoes-aviso">
+
+            <h2>Direitos autorais e responsabilidade</h2>
+
+            <p>
+                Os dados, serviços, marcas e recursos externos
+                pertencem aos seus respectivos titulares e estão
+                sujeitos às suas condições de utilização.
+            </p>
+
+            <p>
+                O Tempo SP não representa oficialmente as instituições
+                mencionadas nesta página e não substitui os serviços
+                oficiais de previsão meteorológica, monitoramento
+                ou emissão de alertas.
+            </p>
+
+        </section>
+
+        <a href="index.html" class="botao">
+            Voltar à página inicial
+        </a>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer class="rodape">
+
+        <div class="rodape-container">
+
+            <div class="rodape-marca">
+
+                <h2>Tempo SP</h2>
+
+                <p>
+                    Portal de Monitoramento Meteorológico
+                    do Estado de São Paulo.
+                </p>
+
+                <p>
+                    Informações meteorológicas para
+                    os 645 municípios paulistas.
+                </p>
+
+            </div>
+
+            <!-- LINKS ÚTEIS -->
+
+            <div class="rodape-links">
+
+                <h2>Links úteis</h2>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">Início</a>
+                    </li>
+
+                    <li>
+                        <a href="previsao.html">Previsão do tempo</a>
+                    </li>
+
+                    <li>
+                        <a href="radar.html">Radar meteorológico</a>
+                    </li>
+
+                    <li>
+                        <a href="radar.html#mapa">Mapa meteorológico</a>
+                    </li>
+
+                    <li>
+                        <a href="sobre.html">Sobre o projeto</a>
+                    </li>
+
+                    <li>
+                        <a href="atribuicoes.html" aria-current="page">
+                            Atribuições
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="planejamento.html">
+                            Planejamento do site
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- FONTES DE INFORMAÇÕES -->
+
+            <div class="rodape-fontes">
+
+                <h2>Fontes de informações</h2>
+
+                <ul>
+
+                    <li>
+                        <a href="https://open-meteo.com/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Open-Meteo
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.rainviewer.com/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            RainViewer
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.ipmetradar.com.br/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            IPMet/Unesp
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://portal.inmet.gov.br/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            INMET
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.ibge.gov.br/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            IBGE
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.openstreetmap.org/copyright"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            OpenStreetMap
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://leafletjs.com/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Leaflet
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://github.com/kelvins/municipios-brasileiros"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Base de municípios brasileiros
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="https://www.defesacivil.sp.gov.br/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Defesa Civil de São Paulo
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <!-- DIREITOS AUTORAIS -->
+
+        <div class="rodape-inferior">
+
+            <p>
+                &copy;
+                <span id="ano-atual">2026</span>
+                Tempo SP | Tiago dos Anjos de Oliveira
+            </p>
+
+            <p>
+                WDD231 | BYU-Idaho | BYU-Pathway Worldwide
+            </p>
+
+            <p>
+                Última modificação:
+                <span id="ultima-modificacao"></span>
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>
