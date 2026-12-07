@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Consulte a previsão do tempo, condições meteorológicas atuais e previsão para sete dias dos 645 municípios do estado de São Paulo.">
+
+    <meta name="author"
+        content="Tiago dos Anjos de Oliveira">
+
+    <meta name="theme-color" content="#0f2742">
+
+    <title>Previsão do Tempo | Tempo SP</title>
+
+    <!-- Favicon -->
+
+    <link rel="icon"
+        href="imagens/favicon.svg"
+        type="image/svg+xml">
+
+    <!-- Open Graph -->
+
+    <meta property="og:title"
+        content="Previsão do Tempo | Tempo SP">
+
+    <meta property="og:description"
+        content="Consulte a previsão meteorológica dos 645 municípios paulistas.">
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:locale" content="pt_BR">
+
+    <meta property="og:site_name" content="Tempo SP">
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/base.css">
+
+    <link rel="stylesheet" href="css/maior.css">
+
+    <link rel="stylesheet" href="css/previsao.css">
+
+    <!-- JavaScript -->
+
+    <script src="js/menu.js" defer></script>
+
+    <script src="js/ultima_modificacao.js" defer></script>
+
+    <script src="js/previsao.js" type="module"></script>
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         ACESSIBILIDADE
+    ====================================== -->
+
+    <a class="pular-conteudo" href="#conteudo">
+        Ir para o conteúdo
+    </a>
+
+    <!-- =====================================
+         CABEÇALHO
+    ====================================== -->
+
+    <header class="cabecalho">
+
+        <div class="cabecalho-container">
+
+            <a href="index.html" class="marca">
+
+                <img
+                    src="imagens/logo.svg"
+                    alt=""
+                    width="64"
+                    height="64">
+
+                <div class="marca-texto">
+
+                    <span class="nome-site">
+                        Tempo SP
+                    </span>
+
+                    <span class="descricao-site">
+                        Portal Meteorológico
+                    </span>
+
+                </div>
+
+            </a>
+
+            <button
+                id="botao-menu"
+                class="botao-menu"
+                type="button"
+                aria-label="Abrir menu de navegação"
+                aria-expanded="false"
+                aria-controls="navegacao">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <nav
+                id="navegacao"
+                aria-label="Navegação principal">
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Início
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="previsao.html"
+                            aria-current="page">
+
+                            Previsão
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="radar.html">
+                            Radar
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="radar.html#mapa">
+                            Mapa
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#sobre">
+                            Sobre
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- =====================================
+         CONTEÚDO PRINCIPAL
+    ====================================== -->
+
+    <main id="conteudo" class="container">
+
+        <!-- =================================
+             APRESENTAÇÃO E BANNER
+        ================================== -->
+
+        <section class="previsao-hero">
+
+            <div class="previsao-hero-conteudo">
+
+                <span class="previsao-etiqueta">
+                    Monitoramento meteorológico
+                </span>
+
+                <h1>Previsão do tempo</h1>
+
+                <p>
+                    Consulte as condições meteorológicas
+                    atuais e a previsão do tempo para os
+                    645 municípios do estado de São Paulo.
+                </p>
+
+                <a
+                    href="#titulo-pesquisa"
+                    class="botao">
+
+                    Consultar município
+
+                </a>
+
+            </div>
+
+            <div class="previsao-banner">
+
+                <img
+                    src="imagens/banner-previsao.webp"
+                    alt="Paisagem do interior paulista sob um céu com nuvens"
+                    width="1200"
+                    height="600"
+                    fetchpriority="high">
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             INDICADORES DE COBERTURA
+        ================================== -->
+
+        <section
+            class="previsao-indicadores"
+            aria-label="Cobertura meteorológica">
+
+            <article class="previsao-indicador">
+
+                <strong id="total-municipios">--</strong>
+
+                <span>Municípios cadastrados</span>
+
+            </article>
+
+            <article class="previsao-indicador">
+
+                <strong>7 dias</strong>
+
+                <span>Previsão meteorológica</span>
+
+            </article>
+
+            <article class="previsao-indicador">
+
+                <strong>24 horas</strong>
+
+                <span>Previsão horária</span>
+
+            </article>
+
+            <article class="previsao-indicador">
+
+                <strong id="total-favoritos">0</strong>
+
+                <span>Municípios favoritos</span>
+
+            </article>
+
+        </section>
+
+        <!-- =================================
+             PESQUISA DE MUNICÍPIOS
+        ================================== -->
+
+        <section
+            class="cartao pesquisa-municipios"
+            aria-labelledby="titulo-pesquisa">
+
+            <h2 id="titulo-pesquisa">
+                Consultar município
+            </h2>
+
+            <p>
+                Digite o nome do município paulista
+                que deseja consultar.
+            </p>
+
+            <form id="formulario-pesquisa">
+
+                <div class="campo-pesquisa">
+
+                    <label for="pesquisa-municipio">
+                        Pesquisar município
+                    </label>
+
+                    <input
+                        type="search"
+                        id="pesquisa-municipio"
+                        name="pesquisa"
+                        placeholder="Ex.: Garça, Marília, São Paulo..."
+                        autocomplete="off"
+                        aria-controls="resultados-pesquisa">
+
+                </div>
+
+                <div class="campo-selecao">
+
+                    <label for="selecao-municipio">
+                        Selecione um município
+                    </label>
+
+                    <select
+                        id="selecao-municipio"
+                        name="municipio"
+                        required>
+
+                        <option value="">
+                            Carregando municípios...
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="acoes-pesquisa">
+
+                    <button type="submit" class="botao">
+
+                        Consultar previsão
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="limpar-pesquisa"
+                        class="botao-secundario">
+
+                        Limpar pesquisa
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p
+                id="mensagem-pesquisa"
+                class="mensagem-pesquisa"
+                role="status">
+
+            </p>
+
+            <!-- Resultados gerados pelo JavaScript -->
+
+            <div
+                id="resultados-pesquisa"
+                class="resultados-pesquisa">
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             MUNICÍPIOS FAVORITOS
+        ================================== -->
+
+        <section
+            class="cartao favoritos"
+            aria-labelledby="titulo-favoritos">
+
+            <div class="secao-cabecalho">
+
+                <h2 id="titulo-favoritos">
+                    Meus municípios favoritos
+                </h2>
+
+                <p>
+                    Salve os municípios que você
+                    consulta com maior frequência.
+                </p>
+
+            </div>
+
+            <div
+                id="lista-favoritos"
+                class="lista-favoritos"
+                aria-live="polite">
+
+                <p>
+                    Nenhum município adicionado aos favoritos.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             PAINEL DO MUNICÍPIO SELECIONADO
+        ================================== -->
+
+        <section
+            id="painel-previsao"
+            class="painel-previsao"
+            aria-labelledby="municipio-nome"
+            hidden>
+
+            <!-- Cabeçalho do município -->
+
+            <div class="cartao municipio-cabecalho">
+
+                <div class="municipio-identificacao">
+
+                    <span class="municipio-etiqueta">
+                        Previsão meteorológica
+                    </span>
+
+                    <h2 id="municipio-nome">
+                        Município selecionado
+                    </h2>
+
+                    <p id="municipio-localizacao">
+                        Estado de São Paulo - Brasil
+                    </p>
+
+                    <p class="municipio-coordenadas">
+
+                        Latitude:
+
+                        <span id="municipio-latitude">
+                            --
+                        </span>
+
+                        |
+
+                        Longitude:
+
+                        <span id="municipio-longitude">
+                            --
+                        </span>
+
+                    </p>
+
+                    <p class="municipio-coordenadas">
+
+                        Código IBGE:
+
+                        <span id="municipio-ibge">
+                            --
+                        </span>
+
+                    </p>
+
+                </div>
+
+                <div class="municipio-acoes">
+
+                    <button
+                        type="button"
+                        id="botao-favorito"
+                        class="botao-secundario"
+                        aria-pressed="false">
+
+                        Adicionar aos favoritos
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="atualizar-previsao"
+                        class="botao">
+
+                        Atualizar previsão
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Mensagens de carregamento -->
+
+            <p
+                id="mensagem-previsao"
+                class="mensagem-previsao"
+                role="status">
+
+            </p>
+
+            <!-- =============================
+                 CONDIÇÕES METEOROLÓGICAS
+            ============================== -->
+
+            <section
+                class="cartao condicoes-atuais"
+                aria-labelledby="titulo-condicoes">
+
+                <div class="secao-cabecalho">
+
+                    <h2 id="titulo-condicoes">
+                        Condições meteorológicas atuais
+                    </h2>
+
+                    <span class="fonte-dados">
+                        Open-Meteo
+                    </span>
+
+                </div>
+
+                <div class="condicoes-grid">
+
+                    <!-- Temperatura principal -->
+
+                    <div class="clima-principal">
+
+                        <img
+                            id="icone-clima"
+                            src="imagens/clima/nublado.svg"
+                            alt=""
+                            width="120"
+                            height="120">
+
+                        <p
+                            id="temperatura-atual"
+                            class="temperatura-principal">
+
+                            -- °C
+
+                        </p>
+
+                        <p id="condicao-atual">
+                            Aguardando dados...
+                        </p>
+
+                        <p class="sensacao-principal">
+
+                            Sensação térmica:
+
+                            <strong id="sensacao-termica">
+                                -- °C
+                            </strong>
+
+                        </p>
+
+                    </div>
+
+                    <!-- Detalhes meteorológicos -->
+
+                    <dl class="detalhes-meteorologicos">
+
+                        <div class="detalhe-clima">
+
+                            <dt>Umidade relativa</dt>
+
+                            <dd id="umidade-atual">
+                                -- %
+                            </dd>
+
+                        </div>
+
+                        <div class="detalhe-clima">
+
+                            <dt>Velocidade do vento</dt>
+
+                            <dd id="vento-atual">
+                                -- km/h
+                            </dd>
+
+                        </div>
+
+                        <div class="detalhe-clima">
+
+                            <dt>Direção do vento</dt>
+
+                            <dd id="direcao-vento">
+                                --
+                            </dd>
+
+                        </div>
+
+                        <div class="detalhe-clima">
+
+                            <dt>Rajadas de vento</dt>
+
+                            <dd id="rajadas-vento">
+                                -- km/h
+                            </dd>
+
+                        </div>
+
+                        <div class="detalhe-clima">
+
+                            <dt>Pressão ao nível do mar</dt>
+
+                            <dd id="pressao-atmosferica">
+                                -- hPa
+                            </dd>
+
+                        </div>
+
+                        <div class="detalhe-clima">
+
+                            <dt>Cobertura de nuvens</dt>
+
+                            <dd id="cobertura-nuvens">
+                                -- %
+                            </dd>
+
+                        </div>
+
+                        <div class="detalhe-clima">
+
+                            <dt>Precipitação atual</dt>
+
+                            <dd id="precipitacao-atual">
+                                -- mm
+                            </dd>
+
+                        </div>
+
+                        <div class="detalhe-clima">
+
+                            <dt>Probabilidade de chuva hoje</dt>
+
+                            <dd id="probabilidade-chuva">
+                                -- %
+                            </dd>
+
+                        </div>
+
+                        <div class="detalhe-clima">
+
+                            <dt>Temperatura máxima hoje</dt>
+
+                            <dd id="temperatura-maxima">
+                                -- °C
+                            </dd>
+
+                        </div>
+
+                        <div class="detalhe-clima">
+
+                            <dt>Temperatura mínima hoje</dt>
+
+                            <dd id="temperatura-minima">
+                                -- °C
+                            </dd>
+
+                        </div>
+
+                        <div class="detalhe-clima">
+
+                            <dt>Índice UV máximo hoje</dt>
+
+                            <dd id="indice-uv">
+                                --
+                            </dd>
+
+                        </div>
+
+                        <div class="detalhe-clima">
+
+                            <dt>Precipitação prevista hoje</dt>
+
+                            <dd id="precipitacao-prevista">
+                                -- mm
+                            </dd>
+
+                        </div>
+
+                    </dl>
+
+                </div>
+
+                <p class="ultima-atualizacao">
+
+                    Dados referentes a:
+
+                    <span id="atualizacao-clima">
+                        Aguardando dados
+                    </span>
+
+                </p>
+
+            </section>
+
+            <!-- =============================
+                 NASCER E PÔR DO SOL
+            ============================== -->
+
+            <section
+                class="cartao painel-solar"
+                aria-labelledby="titulo-solar">
+
+                <h2 id="titulo-solar">
+                    Informações solares
+                </h2>
+
+                <div class="solar-grid">
+
+                    <article class="solar-card">
+
+                        <img
+                            src="imagens/clima/nascer-sol.svg"
+                            alt=""
+                            width="64"
+                            height="64"
+                            loading="lazy">
+
+                        <h3>Nascer do sol</h3>
+
+                        <strong id="nascer-sol">
+                            --:--
+                        </strong>
+
+                    </article>
+
+                    <article class="solar-card">
+
+                        <img
+                            src="imagens/clima/por-sol.svg"
+                            alt=""
+                            width="64"
+                            height="64"
+                            loading="lazy">
+
+                        <h3>Pôr do sol</h3>
+
+                        <strong id="por-sol">
+                            --:--
+                        </strong>
+
+                    </article>
+
+                    <article class="solar-card">
+
+                        <img
+                            src="imagens/clima/ensolarado.svg"
+                            alt=""
+                            width="64"
+                            height="64"
+                            loading="lazy">
+
+                        <h3>Duração do dia</h3>
+
+                        <strong id="duracao-dia">
+                            --
+                        </strong>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- =============================
+                 PREVISÃO POR HORA
+            ============================== -->
+
+            <section
+                class="cartao previsao-horaria"
+                aria-labelledby="titulo-horaria">
+
+                <div class="secao-cabecalho">
+
+                    <h2 id="titulo-horaria">
+                        Previsão para as próximas 24 horas
+                    </h2>
+
+                    <p>
+                        Acompanhe a evolução da temperatura,
+                        precipitação e condições meteorológicas.
+                    </p>
+
+                </div>
+
+                <div
+                    id="lista-previsao-horaria"
+                    class="lista-previsao-horaria">
+
+                    <p>
+                        Aguardando informações meteorológicas...
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- =============================
+                 PREVISÃO DE SETE DIAS
+            ============================== -->
+
+            <section
+                class="cartao previsao-semanal"
+                aria-labelledby="titulo-semanal">
+
+                <div class="secao-cabecalho">
+
+                    <h2 id="titulo-semanal">
+                        Previsão para os próximos sete dias
+                    </h2>
+
+                    <p>
+                        Confira as temperaturas máximas e
+                        mínimas, probabilidade de chuva e
+                        demais condições meteorológicas.
+                    </p>
+
+                </div>
+
+                <div
+                    id="lista-previsao-semanal"
+                    class="lista-previsao-semanal">
+
+                    <p>
+                        Aguardando previsão meteorológica...
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- =============================
+                 GRÁFICO DE TEMPERATURAS
+            ============================== -->
+
+            <section
+                class="cartao grafico-temperaturas"
+                aria-labelledby="titulo-grafico-temperaturas">
+
+                <h2 id="titulo-grafico-temperaturas">
+                    Evolução das temperaturas
+                </h2>
+
+                <p>
+                    Comparativo das temperaturas máximas
+                    e mínimas previstas para os próximos
+                    sete dias.
+                </p>
+
+                <div class="grafico-legenda">
+
+                    <span class="legenda-maxima">
+                        Temperatura máxima
+                    </span>
+
+                    <span class="legenda-minima">
+                        Temperatura mínima
+                    </span>
+
+                </div>
+
+                <div
+                    id="grafico-temperaturas"
+                    class="grafico-container">
+
+                    <p>
+                        Aguardando dados...
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- =============================
+                 GRÁFICO DE PRECIPITAÇÃO
+            ============================== -->
+
+            <section
+                class="cartao grafico-precipitacao"
+                aria-labelledby="titulo-grafico-chuva">
+
+                <h2 id="titulo-grafico-chuva">
+                    Precipitação prevista
+                </h2>
+
+                <p>
+                    Volume diário de precipitação previsto
+                    em milímetros para os próximos sete dias.
+                </p>
+
+                <div
+                    id="grafico-precipitacao"
+                    class="grafico-container">
+
+                    <p>
+                        Aguardando dados...
+                    </p>
+
+                </div>
+
+            </section>
+
+        </section>
+
+        <!-- =================================
+             ALERTAS METEOROLÓGICOS
+        ================================== -->
+
+        <section
+            class="cartao alertas-previsao"
+            aria-labelledby="titulo-alertas">
+
+            <h2 id="titulo-alertas">
+                Alertas meteorológicos oficiais
+            </h2>
+
+            <p>
+                Consulte os avisos oficiais sobre chuvas
+                intensas, tempestades, ondas de calor,
+                baixa umidade e outros eventos meteorológicos.
+            </p>
+
+            <div class="alertas-acoes">
+
+                <a
+                    href="https://alertas2.inmet.gov.br/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="botao">
+
+                    Consultar alertas do INMET
+
+                </a>
+
+                <a
+                    href="https://www.defesacivil.sp.gov.br/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="botao-secundario">
+
+                    Defesa Civil de São Paulo
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             AVISO SOBRE OS DADOS
+        ================================== -->
+
+        <section
+            class="cartao aviso-meteorologico"
+            aria-labelledby="titulo-aviso">
+
+            <h2 id="titulo-aviso">
+                Sobre os dados meteorológicos
+            </h2>
+
+            <p>
+                As informações apresentadas são provenientes
+                dos modelos meteorológicos disponibilizados
+                pela Open-Meteo.
+            </p>
+
+            <p>
+                As previsões podem sofrer alterações ao longo
+                do dia e apresentar diferenças em relação
+                às condições observadas localmente.
+            </p>
+
+            <p>
+                Em situações de emergência, consulte os
+                órgãos oficiais e siga as orientações
+                da Defesa Civil.
+            </p>
+
+            <a
+                href="https://open-meteo.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-destaque">
+
+                Conheça a fonte dos dados meteorológicos
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         RODAPÉ
+    ====================================== -->
+
+    <footer class="rodape">
+
+        <div class="rodape-container">
+
+            <div class="rodape-marca">
+
+                <h2>Tempo SP</h2>
+
+                <p>
+                    Portal de Monitoramento Meteorológico
+                    do Estado de São Paulo.
+                </p>
+
+                <p>
+                    Informações meteorológicas para
+                    os 645 municípios paulistas.
+                </p>
+
+            </div>
+
+            <div class="rodape-links">
+
+                <h2>Links úteis</h2>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Início
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="previsao.html">
+                            Previsão do tempo
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="radar.html">
+                            Radar meteorológico
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="radar.html#mapa">
+                            Mapa meteorológico
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="atribuicoes.html">
+                            Atribuições
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="planejamento.html">
+                            Planejamento do site
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="rodape-fontes">
+
+                <h2>Fontes de informações</h2>
+
+                <ul>
+
+                    <li>
+
+                        <a
+                            href="https://open-meteo.com/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            Open-Meteo
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a
+                            href="https://www.ipmetradar.com.br/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            IPMet/Unesp
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a
+                            href="https://portal.inmet.gov.br/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            INMET
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a
+                            href="https://www.ibge.gov.br/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            IBGE
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a
+                            href="https://github.com/kelvins/municipios-brasileiros"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            Base de municípios brasileiros
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a
+                            href="https://www.defesacivil.sp.gov.br/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            Defesa Civil de São Paulo
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="rodape-inferior">
+
+            <p>
+
+                &copy;
+
+                <span id="ano-atual">2026</span>
+
+                Tempo SP | Tiago dos Anjos de Oliveira
+
+            </p>
+
+            <p>
+                WDD231 | BYU-Idaho | BYU-Pathway Worldwide
+            </p>
+
+            <p>
+
+                Última modificação:
+
+                <span id="ultima-modificacao"></span>
+
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,1307 @@
+
+/* =========================================
+   TEMPO SP
+   RADAR METEOROLÓGICO
+   Arquivo: css/radar.css
+========================================= */
+
+/* ESTRUTURA PRINCIPAL */
+
+.pagina-radar,
+.radar-pagina {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
+    padding-top: 24px;
+    padding-bottom: 40px;
+}
+
+.pagina-radar > section,
+.pagina-radar > aside {
+    min-width: 0;
+}
+
+.pagina-radar [hidden] {
+    display: none !important;
+}
+
+/* APRESENTAÇÃO DA PÁGINA */
+
+.radar-apresentacao {
+    padding: 25px 20px;
+    background: linear-gradient(135deg, #0f2742, #1565c0);
+    color: #ffffff;
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.radar-apresentacao h1 {
+    margin: 12px 0 15px;
+    color: #ffffff;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.2;
+}
+
+.radar-apresentacao p {
+    max-width: 850px;
+    margin: 0;
+    color: #ffffff;
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.radar-etiqueta {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: var(--azul-claro);
+    color: var(--azul-escuro);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.radar-apresentacao .radar-etiqueta {
+    background-color: #ffffff;
+    color: var(--azul-escuro);
+}
+
+/* INDICADORES METEOROLÓGICOS */
+
+.radar-indicadores {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.radar-indicador {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 115px;
+    padding: 18px 10px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--azul-principal);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    text-align: center;
+}
+
+.radar-indicador strong {
+    color: var(--azul-escuro);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.radar-indicador span {
+    color: var(--texto-secundario);
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* RADAR METEOROLÓGICO */
+
+.radar-oficial {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+}
+
+.radar-oficial-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    min-width: 0;
+}
+
+.radar-oficial-conteudo h2 {
+    margin: 0;
+    color: var(--azul-escuro);
+    font-size: 1.5rem;
+}
+
+.radar-oficial-conteudo p {
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+.radar-oficial-conteudo small {
+    display: block;
+    color: var(--texto-secundario);
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.radar-oficial-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+}
+
+.radar-oficial-acoes a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 14px 20px;
+
+    background-color: var(--azul-principal);
+    color: #ffffff;
+
+    border: 1px solid var(--azul-principal);
+    border-radius: 6px;
+
+    font-family: var(--fonte-texto);
+    font-size: 0.95rem;
+    font-weight: 700;
+
+    text-align: center;
+    text-decoration: none;
+
+    box-sizing: border-box;
+    cursor: pointer;
+
+    transition: var(--transicao);
+}
+
+.radar-oficial-acoes a:hover {
+    background-color: var(--azul-hover);
+    border-color: var(--azul-hover);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.radar-oficial-acoes a:focus-visible {
+    outline: 3px solid var(--azul-principal);
+    outline-offset: 3px;
+}
+
+/* SEÇÃO DO MAPA INTERATIVO */
+
+.secao-mapa,
+.mapa-secao {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+    scroll-margin-top: 100px;
+}
+
+.secao-mapa .cartao-cabecalho,
+.mapa-secao .cartao-cabecalho {
+    margin-bottom: 0;
+}
+
+.secao-mapa .cartao-cabecalho p,
+.mapa-secao .cartao-cabecalho p {
+    color: var(--texto-secundario);
+    line-height: 1.7;
+}
+
+/* FORMULÁRIO DE PESQUISA */
+
+.formulario-mapa {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    gap: 12px;
+    padding: 18px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+}
+
+.campo-mapa {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.campo-mapa label {
+    color: var(--azul-escuro);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.campo-mapa input,
+.campo-mapa select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 12px;
+    background-color: var(--branco);
+    color: var(--texto);
+    border: 1px solid #8795a5;
+    border-radius: 6px;
+    font-family: var(--fonte-texto);
+    font-size: 0.9rem;
+    transition: var(--transicao);
+}
+
+.campo-mapa input::placeholder {
+    color: var(--texto-secundario);
+    opacity: 1;
+}
+
+.campo-mapa input:focus,
+.campo-mapa select:focus {
+    outline: 2px solid var(--azul-principal);
+    outline-offset: 2px;
+}
+
+.formulario-mapa .botao {
+    min-height: 46px;
+    margin: 0;
+}
+
+/* FILTROS DO MAPA */
+
+.mapa-filtros {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+}
+
+.mapa-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* BOTÕES DO MAPA - CORRIGIDOS */
+
+.mapa-acoes button {
+    background-color: var(--azul-principal, #1565c0);
+    color: #ffffff;
+    border: 1px solid var(--azul-principal, #1565c0);
+    border-radius: 6px;
+    min-height: 44px;
+}
+
+.mensagem-mapa,
+#mensagem-municipio {
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.mensagem-mapa:empty,
+#mensagem-municipio:empty {
+    display: none;
+}
+
+.mensagem-mapa.mensagem-erro,
+#mensagem-municipio.mensagem-erro {
+    color: var(--erro);
+}
+
+/* CONTROLES DO RADAR RAINVIEWER */
+
+.radar-controles {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+    padding: 18px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+}
+
+.radar-controles-cabecalho {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.radar-controles-cabecalho h3 {
+    margin: 0;
+    color: var(--azul-escuro);
+    font-size: 1.15rem;
+}
+
+/* STATUS DO RADAR */
+
+#radar-status {
+    display: inline-block;
+    padding: 6px 10px;
+    background-color: #dcfce7;
+    color: #166534;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+#radar-status.mensagem-erro {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* EXIBIÇÃO DAS CAMADAS */
+
+.radar-opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+}
+
+.radar-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    color: var(--texto);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.radar-checkbox input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    accent-color: var(--azul-principal);
+    cursor: pointer;
+}
+
+/* BOTÕES DE REPRODUÇÃO */
+
+.radar-reproducao {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* BOTÕES DE REPRODUÇÃO - CORRIGIDOS */
+
+.radar-reproducao button {
+    background-color: var(--azul-principal, #1565c0);
+    color: #ffffff;
+    border: 1px solid var(--azul-principal, #1565c0);
+    border-radius: 6px;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+    cursor: pointer;
+}
+
+/* BOTÃO REPRODUZIR ATIVO */
+
+#radar-reproduzir[aria-pressed="true"] {
+    background-color: #166534;
+    border-color: #166534;
+    color: #ffffff;
+}
+
+/* BOTÕES DESABILITADOS */
+
+.radar-reproducao button:disabled,
+.mapa-acoes button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* LINHA DO TEMPO */
+
+.radar-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.radar-campo label {
+    color: var(--azul-escuro);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.radar-campo small {
+    color: var(--texto-secundario);
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+.radar-campo input[type="range"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 30px;
+    min-height: 30px;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+    accent-color: var(--azul-principal);
+    cursor: pointer;
+}
+
+.radar-campo input[type="range"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#radar-horario {
+    display: block;
+    padding: 14px 10px;
+    background-color: var(--branco);
+    color: var(--azul-escuro);
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    font-family: var(--fonte-titulo);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* OPACIDADE E VELOCIDADE */
+
+.radar-ajustes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+#radar-transparencia-valor {
+    color: var(--azul-principal);
+    font-weight: 800;
+}
+
+.radar-campo select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    background-color: var(--branco);
+    color: var(--texto);
+    border: 1px solid #8795a5;
+    border-radius: 6px;
+    font-family: var(--fonte-texto);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* FONTES DOS CONTROLES */
+
+.radar-fonte {
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: 0.8rem;
+    line-height: 1.7;
+}
+
+.radar-fonte a {
+    color: var(--azul-principal);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* MAPA LEAFLET */
+
+#mapa-sp {
+    position: relative;
+    isolation: isolate;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 450px;
+    min-height: 350px;
+    margin: 0;
+    background-color: #e2e8f0;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    overflow: hidden;
+}
+
+#mapa-sp.leaflet-container {
+    font-family: var(--fonte-texto);
+    font-size: 0.85rem;
+}
+
+/* CORREÇÕES DAS IMAGENS LEAFLET */
+
+#mapa-sp .leaflet-tile {
+    max-width: none !important;
+    max-height: none !important;
+    width: 256px;
+    height: 256px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    object-fit: fill;
+    box-shadow: none;
+}
+
+#mapa-sp .leaflet-tile-container {
+    pointer-events: none;
+}
+
+#mapa-sp .leaflet-radar-pane {
+    pointer-events: none;
+}
+
+#mapa-sp .leaflet-marker-icon,
+#mapa-sp .leaflet-marker-shadow {
+    max-width: none !important;
+    max-height: none !important;
+}
+
+/* CONTROLES NATIVOS DO LEAFLET */
+
+#mapa-sp .leaflet-control-zoom {
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+#mapa-sp .leaflet-control-zoom a {
+    display: block;
+    width: 34px;
+    height: 34px;
+    background-color: #ffffff;
+    color: #0f2742;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 34px;
+    text-decoration: none;
+}
+
+#mapa-sp .leaflet-control-zoom a:hover {
+    background-color: #e3edf9;
+}
+
+#mapa-sp .leaflet-control-zoom a:focus-visible {
+    outline: 2px solid var(--azul-principal);
+    outline-offset: -3px;
+}
+
+#mapa-sp .leaflet-control-attribution {
+    max-width: 100%;
+    padding: 3px 6px;
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #334155;
+    font-size: 10px;
+    line-height: 1.4;
+    white-space: normal;
+}
+
+#mapa-sp .leaflet-control-attribution a {
+    color: #1554a0;
+    text-decoration: underline;
+}
+
+#mapa-sp .leaflet-control-scale-line {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #0f2742;
+    border-color: #334155;
+    font-size: 10px;
+}
+
+/* MARCADORES DOS MUNICÍPIOS */
+
+.marcador-meteorologico {
+    background: transparent;
+    border: none;
+}
+
+.marcador-meteorologico span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    font-family: var(--fonte-texto);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.4);
+}
+
+.marcador-meteorologico:hover span {
+    outline: 2px solid var(--azul-escuro);
+    outline-offset: 1px;
+}
+
+.marcador-meteorologico:focus-visible {
+    outline: 3px solid var(--azul-escuro);
+    outline-offset: 3px;
+    border-radius: 50%;
+}
+
+/* TOOLTIP DOS MUNICÍPIOS */
+
+#mapa-sp .leaflet-tooltip {
+    padding: 7px 10px;
+    background-color: #ffffff;
+    color: #0f2742;
+    border: 1px solid var(--borda);
+    border-radius: 5px;
+    font-family: var(--fonte-texto);
+    font-size: 0.8rem;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* POPUP DOS MUNICÍPIOS */
+
+#mapa-sp .leaflet-popup-content-wrapper {
+    background-color: #ffffff;
+    color: #263548;
+    border-radius: 10px;
+}
+
+#mapa-sp .leaflet-popup-content {
+    min-width: 150px;
+    margin: 18px;
+    font-family: var(--fonte-texto);
+}
+
+#mapa-sp .leaflet-popup-content h3 {
+    margin: 0 0 12px;
+    color: var(--azul-escuro);
+    font-size: 1rem;
+}
+
+#mapa-sp .leaflet-popup-content p {
+    margin: 6px 0;
+    color: var(--texto);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+#mapa-sp .leaflet-popup-content .popup-botao {
+    display: block;
+    margin-top: 14px;
+    padding: 10px 12px;
+    background-color: var(--azul-principal);
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+}
+
+#mapa-sp .leaflet-popup-content .popup-botao:hover {
+    background-color: var(--azul-hover);
+}
+
+/* LEGENDA DOS MUNICÍPIOS */
+
+.mapa-legenda {
+    padding: 16px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+}
+
+.mapa-legenda h3 {
+    margin: 0 0 15px;
+    color: var(--azul-escuro);
+    font-size: 1rem;
+}
+
+.legenda-mapa,
+#legenda-mapa {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+}
+
+.legenda-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    color: var(--texto);
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.legenda-cor {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
+    border: 1px solid #475569;
+    border-radius: 50%;
+}
+
+/* FONTES DO MAPA */
+
+.mapa-fontes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--borda);
+}
+
+.mapa-fontes p {
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+.mapa-fontes a {
+    color: var(--azul-principal);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* PAINEL DO MUNICÍPIO SELECIONADO */
+
+.painel-municipio {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.painel-municipio .cartao-cabecalho {
+    margin-bottom: 0;
+}
+
+#municipio-titulo {
+    margin: 12px 0;
+    color: var(--azul-escuro);
+    font-size: 1.6rem;
+}
+
+#municipio-coordenadas {
+    margin: 0 0 6px;
+    color: var(--texto-secundario);
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+#municipio-atualizacao {
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: 0.8rem;
+}
+
+/* DADOS METEOROLÓGICOS DO MUNICÍPIO */
+
+.municipio-dados {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.municipio-dado {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
+    min-height: 100px;
+    padding: 15px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--azul-principal);
+    border-radius: 8px;
+}
+
+.municipio-dado span {
+    color: var(--texto-secundario);
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+.municipio-dado strong {
+    color: var(--azul-escuro);
+    font-family: var(--fonte-titulo);
+    font-size: 1.15rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+#mapa-temperatura {
+    color: var(--azul-principal);
+    font-size: 1.5rem;
+}
+
+#mapa-condicao {
+    font-size: 1rem;
+}
+
+.municipio-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.municipio-acoes .botao {
+    min-height: 44px;
+}
+
+/* INFORMAÇÕES SOBRE O RADAR */
+
+.radar-informacoes {
+    min-width: 0;
+}
+
+.radar-informacoes-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+}
+
+.radar-informacao {
+    min-width: 0;
+    padding: 20px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+}
+
+.radar-informacao h3 {
+    margin: 0 0 12px;
+    color: var(--azul-escuro);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.radar-informacao p {
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+/* FONTES METEOROLÓGICAS */
+
+.radar-fontes {
+    min-width: 0;
+}
+
+.radar-fontes-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+}
+
+.radar-fonte-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 20px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--azul-principal);
+    border-radius: 8px;
+    transition: var(--transicao);
+}
+
+.radar-fonte-card:hover {
+    border-color: var(--azul-principal);
+    box-shadow: var(--sombra);
+}
+
+.radar-fonte-card h3 {
+    margin: 0;
+    color: var(--azul-escuro);
+    font-size: 1.1rem;
+}
+
+.radar-fonte-card p {
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.radar-fonte-card .link-destaque {
+    margin-top: auto;
+    padding-top: 8px;
+    color: var(--azul-principal);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* AVISO IMPORTANTE */
+
+.radar-aviso {
+    padding: 24px;
+    background-color: #fffbeb;
+    border: 1px solid #e5c46b;
+    border-left: 5px solid #a16207;
+    border-radius: var(--raio);
+}
+
+.radar-aviso h2 {
+    margin: 0 0 12px;
+    color: #713f12;
+    font-size: 1.25rem;
+}
+
+.radar-aviso p {
+    margin: 0 0 15px;
+    color: #713f12;
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+.radar-aviso .botao-secundario {
+    display: inline-flex;
+    min-height: 44px;
+    margin-top: 5px;
+}
+
+/* ACESSIBILIDADE */
+
+.pagina-radar button:focus-visible,
+.pagina-radar a:focus-visible,
+.pagina-radar input:focus-visible,
+.pagina-radar select:focus-visible {
+    outline: 3px solid var(--azul-principal);
+    outline-offset: 3px;
+}
+
+.radar-apresentacao a:focus-visible {
+    outline-color: #ffffff;
+}
+
+.pagina-radar button,
+.pagina-radar input,
+.pagina-radar select {
+    font-family: var(--fonte-texto);
+}
+
+/* =========================================
+   RESPONSIVIDADE
+   DISPOSITIVOS MÓVEIS PEQUENOS
+========================================= */
+
+@media screen and (max-width: 480px) {
+
+    .pagina-radar,
+    .radar-pagina {
+        gap: 18px;
+    }
+
+    .radar-apresentacao {
+        padding: 24px 16px;
+    }
+
+    .radar-indicadores {
+        gap: 10px;
+    }
+
+    .radar-indicador {
+        min-height: 105px;
+        padding: 12px 8px;
+    }
+
+    .radar-indicador span {
+        font-size: 0.75rem;
+    }
+
+    .radar-oficial-acoes {
+        flex-direction: column;
+    }
+
+    .radar-oficial-acoes a {
+        width: 100%;
+    }
+
+    .formulario-mapa {
+        padding: 12px;
+    }
+
+    .radar-controles {
+        padding: 12px;
+        gap: 16px;
+    }
+
+    .radar-reproducao button {
+        padding: 10px 6px;
+        font-size: 0.8rem;
+    }
+
+    .mapa-acoes {
+        flex-direction: column;
+    }
+
+    .mapa-acoes button {
+        width: 100%;
+    }
+
+    #mapa-sp {
+        height: 400px;
+        min-height: 350px;
+    }
+
+    .municipio-dado {
+        min-height: 95px;
+        padding: 12px 10px;
+    }
+
+    .municipio-dado strong {
+        font-size: 1rem;
+    }
+
+    .municipio-acoes .botao {
+        width: 100%;
+    }
+
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media screen and (min-width: 600px) {
+
+    .radar-apresentacao {
+        padding: 35px 30px;
+    }
+
+    .radar-apresentacao p {
+        font-size: 1rem;
+    }
+
+    .radar-indicadores {
+        gap: 15px;
+    }
+
+    .radar-indicador {
+        min-height: 125px;
+    }
+
+    .formulario-mapa {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .mapa-filtros {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .radar-reproducao {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .radar-reproducao button {
+        width: auto;
+        min-width: 100px;
+    }
+
+    .radar-ajustes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #mapa-sp {
+        height: 500px;
+    }
+
+    .legenda-mapa,
+    #legenda-mapa {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .municipio-dados {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .radar-informacoes-grid,
+    .radar-fontes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* =========================================
+   COMPUTADORES
+========================================= */
+
+@media screen and (min-width: 900px) {
+
+    .pagina-radar,
+    .radar-pagina {
+        gap: 28px;
+        padding-top: 30px;
+        padding-bottom: 45px;
+    }
+
+    .radar-apresentacao {
+        padding: 45px;
+    }
+
+    .radar-indicadores {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .radar-indicador {
+        min-height: 140px;
+        padding: 22px 15px;
+    }
+
+    .radar-indicador span {
+        font-size: 0.85rem;
+    }
+
+    .radar-oficial {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 30px;
+    }
+
+    .radar-oficial-conteudo h2 {
+        font-size: 1.8rem;
+    }
+
+    .secao-mapa,
+    .mapa-secao {
+        gap: 22px;
+        padding: 28px;
+    }
+
+    .formulario-mapa {
+        padding: 20px;
+    }
+
+    .radar-controles {
+        padding: 24px;
+    }
+
+    #mapa-sp {
+        height: 600px;
+    }
+
+    .legenda-mapa,
+    #legenda-mapa {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .municipio-dados {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .municipio-dado {
+        min-height: 120px;
+        padding: 18px;
+    }
+
+    .radar-informacoes-grid,
+    .radar-fontes-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+}
+
+/* =========================================
+   MONITORES GRANDES
+========================================= */
+
+@media screen and (min-width: 1200px) {
+
+    .radar-apresentacao {
+        padding: 50px;
+    }
+
+    .radar-indicador {
+        min-height: 150px;
+    }
+
+    .radar-indicador strong {
+        font-size: 2.3rem;
+    }
+
+    #mapa-sp {
+        height: 650px;
+    }
+
+    .radar-controles {
+        padding: 28px;
+    }
+
+    .legenda-mapa,
+    #legenda-mapa {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .municipio-dado strong {
+        font-size: 1.25rem;
+    }
+
+    #mapa-temperatura {
+        font-size: 1.7rem;
+    }
+
+}
+
+/* =========================================
+   PREFERÊNCIA POR MOVIMENTO REDUZIDO
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pagina-radar *,
+    .pagina-radar *::before,
+    .pagina-radar *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+
+}
+
+/* =========================================
+   CORES DOS BOTÕES AO PASSAR O MOUSE
+========================================= */
+
+.mapa-acoes button:not(:disabled):hover,
+.radar-reproducao button:not(:disabled):hover {
+    background-color: var(--azul-hover, #104f96);
+    border-color: var(--azul-hover, #104f96);
+    color: #ffffff;
+}
+
+/* BOTÃO REPRODUZIR ATIVO - HOVER */
+
+#radar-reproduzir[aria-pressed="true"]:not(:disabled):hover {
+    background-color: #14532d;
+    border-color: #14532d;
+}

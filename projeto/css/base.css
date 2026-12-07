@@ -1,0 +1,572 @@
+/* =========================================
+   TEMPO SP - ESTILOS GLOBAIS
+========================================= */
+
+:root {
+    --azul-escuro: #0f2742;
+    --azul-principal: #1565c0;
+    --azul-hover: #104f96;
+    --azul-claro: #e3edf9;
+
+    --fundo: #f1f5f9;
+    --branco: #ffffff;
+    --texto: #263548;
+    --texto-secundario: #526174;
+    --borda: #dbe3ec;
+
+    --sucesso: #166534;
+    --alerta: #854d0e;
+    --erro: #b91c1c;
+
+    --fonte-titulo: "Montserrat", sans-serif;
+    --fonte-texto: "Roboto", sans-serif;
+
+    --largura-maxima: 1280px;
+    --raio: 10px;
+
+    --sombra: 0 3px 12px rgba(15, 39, 66, 0.08);
+    --transicao: 0.25s ease;
+}
+
+/* =========================================
+   RESET
+========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: var(--fonte-texto);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    margin-top: 0;
+    font-family: var(--fonte-titulo);
+    color: var(--azul-escuro);
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: 1.8rem;
+}
+
+h2 {
+    font-size: 1.3rem;
+}
+
+h3 {
+    font-size: 1.1rem;
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--azul-principal);
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+    outline: 3px solid #e59b15;
+    outline-offset: 4px;
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+.pular-conteudo {
+    position: absolute;
+    top: -100px;
+    left: 15px;
+    z-index: 9999;
+    padding: 12px 20px;
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+    border-radius: 5px;
+}
+
+.pular-conteudo:focus {
+    top: 10px;
+}
+
+/* =========================================
+   CONTAINER PRINCIPAL
+========================================= */
+
+.container {
+    width: 100%;
+    max-width: var(--largura-maxima);
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
+
+.cabecalho {
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+    box-shadow: var(--sombra);
+}
+
+.cabecalho-container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    max-width: var(--largura-maxima);
+    margin: 0 auto;
+    padding: 15px 16px;
+}
+
+/* =========================================
+   IDENTIDADE VISUAL
+========================================= */
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--branco);
+}
+
+.marca img {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.marca-texto {
+    display: flex;
+    flex-direction: column;
+}
+
+.nome-site {
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.descricao-site {
+    font-size: 0.75rem;
+    color: #dbeafe;
+}
+
+/* =========================================
+   BOTÃO DO MENU MOBILE
+========================================= */
+
+.botao-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 6px;
+}
+
+.botao-menu span {
+    display: block;
+    width: 24px;
+    height: 3px;
+    background-color: var(--branco);
+    border-radius: 3px;
+    transition: var(--transicao);
+}
+
+.botao-menu.ativo span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.botao-menu.ativo span:nth-child(2) {
+    opacity: 0;
+}
+
+.botao-menu.ativo span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* =========================================
+   NAVEGAÇÃO
+========================================= */
+
+#navegacao {
+    display: none;
+    width: 100%;
+    margin-top: 15px;
+}
+
+#navegacao.ativo {
+    display: block;
+}
+
+#navegacao ul {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#navegacao a {
+    display: block;
+    padding: 12px 16px;
+    color: var(--branco);
+    font-weight: 500;
+    border-radius: 6px;
+    transition: var(--transicao);
+}
+
+#navegacao a:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+#navegacao a[aria-current="page"] {
+    background-color: var(--azul-principal);
+    font-weight: 700;
+}
+
+/* =========================================
+   BOTÕES - PADRÃO GLOBAL
+========================================= */
+
+.botao,
+.botao-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 11px 20px;
+
+    background-color: var(--azul-principal);
+    color: var(--branco);
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    font-family: var(--fonte-texto);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.6;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: var(--transicao);
+}
+
+.botao:not(:disabled):hover,
+.botao-secundario:not(:disabled):hover {
+    background-color: var(--azul-hover);
+    color: var(--branco);
+    text-decoration: none;
+}
+
+.botao:not(:disabled):active,
+.botao-secundario:not(:disabled):active {
+    background-color: var(--azul-escuro);
+    color: var(--branco);
+}
+
+.botao:disabled,
+.botao-secundario:disabled {
+    background-color: #64748b;
+    color: var(--branco);
+    cursor: not-allowed;
+}
+
+/* =========================================
+   LINKS DE DESTAQUE
+========================================= */
+
+.link-destaque {
+    display: inline-block;
+    padding: 8px 0;
+    color: var(--azul-principal);
+    font-weight: 700;
+}
+
+.link-destaque:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   CARTÕES
+========================================= */
+
+.cartao {
+    min-width: 0;
+    padding: 20px;
+
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.cartao h2 {
+    margin-bottom: 16px;
+}
+
+.cartao-cabecalho {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.cartao-cabecalho h2 {
+    margin: 0;
+}
+
+/* =========================================
+   FORMULÁRIOS
+========================================= */
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+
+    background-color: var(--branco);
+    color: var(--texto);
+
+    border: 1px solid #8795a5;
+    border-radius: 6px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--azul-principal);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* =========================================
+   MODAIS
+========================================= */
+
+dialog {
+    width: calc(100% - 32px);
+    max-width: 600px;
+    max-height: 85vh;
+
+    padding: 24px;
+    overflow-y: auto;
+
+    background-color: var(--branco);
+    color: var(--texto);
+
+    border: 0;
+    border-radius: var(--raio);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+}
+
+dialog::backdrop {
+    background-color: rgba(15, 39, 66, 0.75);
+}
+
+.modal-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-cabecalho h2 {
+    margin: 0;
+}
+
+.fechar-modal {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+
+    background-color: var(--fundo);
+    color: var(--azul-escuro);
+
+    border: 0;
+    border-radius: 50%;
+
+    font-size: 1.7rem;
+    line-height: 1;
+}
+
+.fechar-modal:hover {
+    background-color: var(--azul-claro);
+}
+
+/* =========================================
+   MENSAGENS
+========================================= */
+
+.mensagem-clima {
+    font-size: 0.9rem;
+    color: var(--texto-secundario);
+}
+
+.mensagem-clima:empty {
+    display: none;
+}
+
+.mensagem-erro {
+    padding: 12px;
+    background-color: #fef2f2;
+    color: var(--erro);
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+}
+
+/* =========================================
+   RODAPÉ
+========================================= */
+
+.rodape {
+    background-color: var(--azul-escuro);
+    color: #e2e8f0;
+}
+
+.rodape-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+
+    width: 100%;
+    max-width: var(--largura-maxima);
+    margin: 0 auto;
+    padding: 35px 20px;
+}
+
+.rodape h2 {
+    margin-bottom: 12px;
+    color: var(--branco);
+    font-size: 1.1rem;
+}
+
+.rodape-marca h2 {
+    font-size: 1.6rem;
+}
+
+.rodape p {
+    font-size: 0.9rem;
+}
+
+.rodape ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.rodape li {
+    margin-bottom: 8px;
+}
+
+.rodape a {
+    color: #e2e8f0;
+    font-size: 0.9rem;
+}
+
+.rodape a:hover {
+    color: var(--branco);
+    text-decoration: underline;
+}
+
+.rodape-inferior {
+    padding: 20px 16px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.rodape-inferior p {
+    margin: 5px 0;
+    font-size: 0.8rem;
+}
+
+/* =========================================
+   PREFERÊNCIAS DE ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

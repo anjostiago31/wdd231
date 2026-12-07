@@ -1,0 +1,1398 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Acompanhe o radar meteorológico, as áreas de precipitação e as condições do tempo nos 645 municípios do estado de São Paulo.">
+
+    <meta name="author"
+        content="Tiago dos Anjos de Oliveira">
+
+    <meta name="theme-color"
+        content="#0f2742">
+
+    <title>Radar Meteorológico | Tempo SP</title>
+
+    <!-- FAVICON -->
+
+    <link rel="icon"
+        href="imagens/favicon.svg"
+        type="image/svg+xml">
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- LEAFLET CSS -->
+
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="">
+
+    <!-- CSS DO PROJETO -->
+
+    <link rel="stylesheet" href="css/base.css">
+
+    <link rel="stylesheet" href="css/maior.css">
+
+    <link rel="stylesheet" href="css/radar.css">
+
+    <!-- LEAFLET JAVASCRIPT -->
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+        crossorigin=""
+        defer>
+    </script>
+
+    <!-- JAVASCRIPT DO PROJETO -->
+
+    <script src="js/menu.js" defer></script>
+
+    <script src="js/ultima_modificacao.js" defer></script>
+
+    <script src="js/radar.js" type="module"></script>
+
+</head>
+
+<body>
+
+    <!-- ACESSIBILIDADE -->
+
+    <a href="#conteudo" class="pular-conteudo">
+        Pular para o conteúdo principal
+    </a>
+
+    <!-- =====================================
+         CABEÇALHO
+    ====================================== -->
+
+    <header class="cabecalho">
+
+        <div class="cabecalho-container">
+
+            <a href="index.html"
+                class="marca"
+                aria-label="Tempo SP - Página inicial">
+
+                <img
+                    src="imagens/logo.svg"
+                    alt=""
+                    width="64"
+                    height="64">
+
+                <div class="marca-texto">
+
+                    <span class="nome-site">
+                        Tempo SP
+                    </span>
+
+                    <span class="descricao-site">
+                        Portal Meteorológico
+                    </span>
+
+                </div>
+
+            </a>
+
+            <button
+                type="button"
+                id="botao-menu"
+                class="botao-menu"
+                aria-label="Abrir menu de navegação"
+                aria-expanded="false"
+                aria-controls="navegacao">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <nav id="navegacao"
+                aria-label="Navegação principal">
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Início
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="previsao.html">
+                            Previsão
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="radar.html"
+                            aria-current="page">
+                            Radar
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="radar.html#mapa">
+                            Mapa
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#sobre">
+                            Sobre
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- =====================================
+         CONTEÚDO PRINCIPAL
+    ====================================== -->
+
+    <main id="conteudo" class="container pagina-radar">
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="radar-apresentacao">
+
+            <span class="radar-etiqueta">
+                Monitoramento meteorológico
+            </span>
+
+            <h1>Radar meteorológico</h1>
+
+            <p>
+                Acompanhe as áreas de precipitação,
+                visualize imagens reais de radar e
+                consulte as condições meteorológicas
+                dos 645 municípios do estado de São Paulo.
+            </p>
+
+        </section>
+
+        <!-- =====================================
+             INDICADORES
+        ====================================== -->
+
+        <section class="radar-indicadores"
+            aria-label="Indicadores do monitoramento">
+
+            <article class="radar-indicador">
+
+                <strong id="total-municipios">
+                    --
+                </strong>
+
+                <span>
+                    Municípios cadastrados
+                </span>
+
+            </article>
+
+            <article class="radar-indicador">
+
+                <strong id="total-marcadores">
+                    --
+                </strong>
+
+                <span>
+                    Municípios no mapa
+                </span>
+
+            </article>
+
+            <article class="radar-indicador">
+
+                <strong id="total-monitorados">
+                    --
+                </strong>
+
+                <span>
+                    Municípios consultados
+                </span>
+
+            </article>
+
+            <article class="radar-indicador">
+
+                <strong id="ultima-consulta">
+                    --
+                </strong>
+
+                <span>
+                    Última consulta meteorológica
+                </span>
+
+            </article>
+
+        </section>
+
+        <!-- =====================================
+             RADAR METEOROLÓGICO OFICIAL
+        ====================================== -->
+
+        <section class="cartao radar-oficial"
+            aria-labelledby="titulo-radar">
+
+            <div class="radar-oficial-conteudo">
+
+                <span class="radar-etiqueta">
+                    Monitoramento de precipitação
+                </span>
+
+                <h2 id="titulo-radar">
+                    Imagens de radar meteorológico
+                </h2>
+
+                <p>
+                    O Tempo SP utiliza imagens de radar
+                    meteorológico disponibilizadas pelo
+                    RainViewer para acompanhar a distribuição
+                    e o deslocamento das áreas de precipitação.
+                </p>
+
+                <p>
+                    Consulte os registros disponíveis das
+                    últimas duas horas e utilize os controles
+                    de reprodução para acompanhar a evolução
+                    das condições meteorológicas.
+                </p>
+
+                <p>
+                    Para informações regionais complementares,
+                    acesse também os produtos meteorológicos
+                    oficiais do IPMet/Unesp.
+                </p>
+
+                <div class="radar-oficial-acoes">
+
+                    <a href="#mapa" class="botao">
+                        Visualizar radar interativo
+                    </a>
+
+                    <a
+                        href="https://www.ipmetradar.com.br/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="botao-secundario">
+
+                        Acessar radar do IPMet
+
+                    </a>
+
+                </div>
+
+                <small>
+                    Fontes: RainViewer e IPMet/Unesp.
+                    A disponibilidade das imagens depende
+                    da cobertura dos radares meteorológicos.
+                </small>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             MAPA METEOROLÓGICO INTERATIVO
+        ====================================== -->
+
+        <section id="mapa"
+            class="cartao secao-mapa"
+            aria-labelledby="titulo-mapa">
+
+            <div class="cartao-cabecalho">
+
+                <h2 id="titulo-mapa">
+                    Mapa meteorológico interativo
+                </h2>
+
+                <p>
+                    Explore os municípios paulistas,
+                    acompanhe as imagens de radar e
+                    consulte as condições atuais do tempo.
+                </p>
+
+            </div>
+
+            <!-- =====================================
+                 PESQUISA DE MUNICÍPIOS
+            ====================================== -->
+
+            <form id="formulario-mapa"
+                class="formulario-mapa">
+
+                <div class="campo-mapa">
+
+                    <label for="pesquisa-mapa">
+                        Pesquisar município
+                    </label>
+
+                    <input
+                        type="search"
+                        id="pesquisa-mapa"
+                        name="municipio"
+                        list="lista-municipios"
+                        placeholder="Ex.: Garça, Bauru, Marília..."
+                        autocomplete="off"
+                        required>
+
+                    <datalist id="lista-municipios">
+                    </datalist>
+
+                </div>
+
+                <button type="submit"
+                    class="botao">
+
+                    Pesquisar
+
+                </button>
+
+            </form>
+
+            <!-- =====================================
+                 FILTROS DO MAPA
+            ====================================== -->
+
+            <div class="mapa-filtros">
+
+                <div class="campo-mapa">
+
+                    <label for="camada-mapa">
+                        Informação meteorológica
+                    </label>
+
+                    <select id="camada-mapa">
+
+                        <option value="condicao" selected>
+                            Condição meteorológica
+                        </option>
+
+                        <option value="temperatura">
+                            Temperatura
+                        </option>
+
+                        <option value="umidade">
+                            Umidade relativa
+                        </option>
+
+                        <option value="vento">
+                            Velocidade do vento
+                        </option>
+
+                        <option value="precipitacao">
+                            Precipitação
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo-mapa">
+
+                    <label for="filtro-mapa">
+                        Filtrar municípios
+                    </label>
+
+                    <select id="filtro-mapa">
+
+                        <option value="todos" selected>
+                            Todos os municípios
+                        </option>
+
+                        <option value="destaques">
+                            Municípios em destaque
+                        </option>
+
+                        <option value="monitorados">
+                            Municípios consultados
+                        </option>
+
+                        <option value="chuva">
+                            Municípios com chuva
+                        </option>
+
+                        <option value="tempestade">
+                            Municípios com tempestade
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- AÇÕES DO MAPA -->
+
+            <div class="mapa-acoes">
+
+                <button
+                    type="button"
+                    id="centralizar-mapa"
+                    class="botao-secundario">
+
+                    Centralizar mapa
+
+                </button>
+
+                <button
+                    type="button"
+                    id="atualizar-mapa"
+                    class="botao-secundario">
+
+                    Atualizar condições do tempo
+
+                </button>
+
+            </div>
+
+            <p id="mensagem-mapa"
+                class="mensagem-mapa"
+                role="status"
+                aria-live="polite">
+
+                Carregando municípios paulistas...
+
+            </p>
+
+            <!-- =====================================
+                 CONTROLES DO RADAR RAINVIEWER
+            ====================================== -->
+
+            <div class="radar-controles">
+
+                <div class="radar-controles-cabecalho">
+
+                    <h3>Radar de precipitação</h3>
+
+                    <span
+                        id="radar-status"
+                        role="status"
+                        aria-live="polite">
+
+                        Carregando radar...
+
+                    </span>
+
+                </div>
+
+                <!-- CAMADAS -->
+
+                <div class="radar-opcoes">
+
+                    <label class="radar-checkbox">
+
+                        <input
+                            type="checkbox"
+                            id="exibir-radar"
+                            checked>
+
+                        Exibir radar meteorológico
+
+                    </label>
+
+                    <label class="radar-checkbox">
+
+                        <input
+                            type="checkbox"
+                            id="exibir-municipios"
+                            checked>
+
+                        Exibir municípios
+
+                    </label>
+
+                </div>
+
+                <!-- CONTROLES DE REPRODUÇÃO -->
+
+                <div class="radar-reproducao">
+
+                    <button
+                        type="button"
+                        id="radar-anterior"
+                        class="botao-secundario"
+                        disabled>
+
+                        Anterior
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="radar-reproduzir"
+                        class="botao"
+                        aria-pressed="false"
+                        disabled>
+
+                        Reproduzir
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="radar-proximo"
+                        class="botao-secundario"
+                        disabled>
+
+                        Próximo
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="radar-atualizar"
+                        class="botao-secundario">
+
+                        Atualizar radar
+
+                    </button>
+
+                </div>
+
+                <!-- LINHA DO TEMPO -->
+
+                <div class="radar-campo">
+
+                    <label for="radar-tempo">
+                        Linha do tempo do radar
+                    </label>
+
+                    <input
+                        type="range"
+                        id="radar-tempo"
+                        min="0"
+                        max="0"
+                        value="0"
+                        step="1"
+                        disabled>
+
+                    <output
+                        id="radar-horario"
+                        for="radar-tempo">
+
+                        Aguardando dados...
+
+                    </output>
+
+                    <small>
+                        Horário de geração do quadro de radar,
+                        apresentado no horário de Brasília.
+                    </small>
+
+                </div>
+
+                <!-- AJUSTES DO RADAR -->
+
+                <div class="radar-ajustes">
+
+                    <div class="radar-campo">
+
+                        <label for="radar-transparencia">
+
+                            Opacidade do radar:
+
+                            <span id="radar-transparencia-valor">
+                                65%
+                            </span>
+
+                        </label>
+
+                        <input
+                            type="range"
+                            id="radar-transparencia"
+                            min="0"
+                            max="100"
+                            value="65"
+                            step="5">
+
+                    </div>
+
+                    <div class="radar-campo">
+
+                        <label for="radar-velocidade">
+                            Velocidade da animação
+                        </label>
+
+                        <select id="radar-velocidade">
+
+                            <option value="1200">
+                                Lenta
+                            </option>
+
+                            <option value="800" selected>
+                                Normal
+                            </option>
+
+                            <option value="400">
+                                Rápida
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- INFORMAÇÕES DO RADAR -->
+
+                <p class="radar-fonte">
+
+                    Imagens meteorológicas:
+
+                    <a
+                        href="https://www.rainviewer.com/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        RainViewer
+
+                    </a>
+
+                    — consulta automática a cada 10 minutos.
+
+                </p>
+
+                <p class="radar-fonte">
+
+                    A ausência de cores no radar não garante
+                    ausência de precipitação, pois também
+                    pode indicar falta de cobertura
+                    meteorológica.
+
+                </p>
+
+            </div>
+
+            <!-- =====================================
+                 MAPA LEAFLET
+            ====================================== -->
+
+            <div
+                id="mapa-sp"
+                class="mapa-sp"
+                role="region"
+                aria-label="Mapa interativo de radar e dos municípios do estado de São Paulo">
+            </div>
+
+            <noscript>
+
+                <p class="mensagem-erro">
+
+                    Ative o JavaScript no navegador para
+                    visualizar o mapa meteorológico interativo.
+
+                </p>
+
+            </noscript>
+
+            <!-- =====================================
+                 LEGENDA DOS MUNICÍPIOS
+            ====================================== -->
+
+            <div class="mapa-legenda">
+
+                <h3>Legenda dos municípios</h3>
+
+                <div
+                    id="legenda-mapa"
+                    class="legenda-mapa"
+                    aria-label="Legenda das condições meteorológicas">
+
+                    <p>
+                        Carregando legenda...
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- FONTES DO MAPA -->
+
+            <div class="mapa-fontes">
+
+                <p>
+
+                    Base cartográfica:
+
+                    <a
+                        href="https://www.openstreetmap.org/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        OpenStreetMap
+
+                    </a>
+
+                </p>
+
+                <p>
+
+                    Dados meteorológicos:
+
+                    <a
+                        href="https://open-meteo.com/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        Open-Meteo
+
+                    </a>
+
+                </p>
+
+                <p>
+
+                    Imagens de radar:
+
+                    <a
+                        href="https://www.rainviewer.com/"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
+                        RainViewer
+
+                    </a>
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             PAINEL DO MUNICÍPIO SELECIONADO
+        ====================================== -->
+
+        <section
+            id="painel-municipio"
+            class="cartao painel-municipio"
+            aria-labelledby="municipio-titulo"
+            aria-busy="false"
+            hidden>
+
+            <div class="cartao-cabecalho">
+
+                <span class="radar-etiqueta">
+                    Condições meteorológicas atuais
+                </span>
+
+                <h2 id="municipio-titulo">
+                    Município selecionado
+                </h2>
+
+                <p id="municipio-coordenadas">
+                    --
+                </p>
+
+                <p id="municipio-atualizacao">
+                    --
+                </p>
+
+            </div>
+
+            <p
+                id="mensagem-municipio"
+                role="status"
+                aria-live="polite">
+            </p>
+
+            <!-- DADOS METEOROLÓGICOS -->
+
+            <div
+                id="municipio-dados"
+                class="municipio-dados"
+                hidden>
+
+                <article class="municipio-dado">
+
+                    <span>Temperatura</span>
+
+                    <strong id="mapa-temperatura">
+                        --
+                    </strong>
+
+                </article>
+
+                <article class="municipio-dado">
+
+                    <span>Condição meteorológica</span>
+
+                    <strong id="mapa-condicao">
+                        --
+                    </strong>
+
+                </article>
+
+                <article class="municipio-dado">
+
+                    <span>Sensação térmica</span>
+
+                    <strong id="mapa-sensacao">
+                        --
+                    </strong>
+
+                </article>
+
+                <article class="municipio-dado">
+
+                    <span>Umidade relativa</span>
+
+                    <strong id="mapa-umidade">
+                        --
+                    </strong>
+
+                </article>
+
+                <article class="municipio-dado">
+
+                    <span>Velocidade do vento</span>
+
+                    <strong id="mapa-vento">
+                        --
+                    </strong>
+
+                </article>
+
+                <article class="municipio-dado">
+
+                    <span>Rajadas de vento</span>
+
+                    <strong id="mapa-rajadas">
+                        --
+                    </strong>
+
+                </article>
+
+                <article class="municipio-dado">
+
+                    <span>Precipitação</span>
+
+                    <strong id="mapa-precipitacao">
+                        --
+                    </strong>
+
+                </article>
+
+                <article class="municipio-dado">
+
+                    <span>Pressão atmosférica</span>
+
+                    <strong id="mapa-pressao">
+                        --
+                    </strong>
+
+                </article>
+
+            </div>
+
+            <div class="municipio-acoes">
+
+                <a
+                    id="link-previsao"
+                    href="previsao.html"
+                    class="botao">
+
+                    Consultar previsão completa
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             ENTENDA O RADAR METEOROLÓGICO
+        ====================================== -->
+
+        <section class="cartao radar-informacoes"
+            aria-labelledby="titulo-informacoes">
+
+            <div class="cartao-cabecalho">
+
+                <h2 id="titulo-informacoes">
+                    Entenda o radar meteorológico
+                </h2>
+
+                <p>
+                    Conheça os principais recursos utilizados
+                    no monitoramento das condições do tempo.
+                </p>
+
+            </div>
+
+            <div class="radar-informacoes-grid">
+
+                <article class="radar-informacao">
+
+                    <h3>Como funciona o radar?</h3>
+
+                    <p>
+                        O radar meteorológico emite ondas
+                        eletromagnéticas que interagem com
+                        partículas presentes na atmosfera,
+                        permitindo identificar áreas de
+                        precipitação e estimar sua intensidade.
+                    </p>
+
+                </article>
+
+                <article class="radar-informacao">
+
+                    <h3>Refletividade meteorológica</h3>
+
+                    <p>
+                        A refletividade é normalmente expressa
+                        em dBZ. Valores mais elevados podem
+                        indicar precipitações mais intensas,
+                        dependendo das características
+                        das partículas detectadas.
+                    </p>
+
+                </article>
+
+                <article class="radar-informacao">
+
+                    <h3>Deslocamento das chuvas</h3>
+
+                    <p>
+                        A sequência temporal das imagens
+                        permite observar o deslocamento,
+                        o desenvolvimento e a dissipação
+                        das áreas de precipitação.
+                    </p>
+
+                </article>
+
+                <article class="radar-informacao">
+
+                    <h3>Radar e previsão do tempo</h3>
+
+                    <p>
+                        As imagens de radar representam
+                        observações meteorológicas recentes,
+                        enquanto a previsão do tempo utiliza
+                        modelos atmosféricos para estimar
+                        as condições futuras.
+                    </p>
+
+                </article>
+
+                <article class="radar-informacao">
+
+                    <h3>Cobertura meteorológica</h3>
+
+                    <p>
+                        A cobertura depende da localização,
+                        do alcance e da disponibilidade dos
+                        radares. Algumas regiões podem não
+                        apresentar dados meteorológicos
+                        observados por radar.
+                    </p>
+
+                </article>
+
+                <article class="radar-informacao">
+
+                    <h3>Atualização das imagens</h3>
+
+                    <p>
+                        O Tempo SP consulta periodicamente
+                        os registros disponibilizados pelo
+                        RainViewer. O horário de geração
+                        dos quadros pode ser diferente
+                        do horário das observações originais.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             FONTES METEOROLÓGICAS
+        ====================================== -->
+
+        <section class="cartao radar-fontes"
+            aria-labelledby="titulo-fontes">
+
+            <div class="cartao-cabecalho">
+
+                <h2 id="titulo-fontes">
+                    Fontes meteorológicas
+                </h2>
+
+                <p>
+                    Consulte as plataformas utilizadas
+                    pelo Tempo SP e os serviços oficiais
+                    de monitoramento meteorológico.
+                </p>
+
+            </div>
+
+            <div class="radar-fontes-grid">
+
+                <article class="radar-fonte-card">
+
+                    <h3>RainViewer</h3>
+
+                    <p>
+                        Imagens de radar meteorológico
+                        e registros históricos de precipitação.
+                    </p>
+
+                    <a
+                        href="https://www.rainviewer.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-destaque">
+
+                        Acessar RainViewer
+
+                    </a>
+
+                </article>
+
+                <article class="radar-fonte-card">
+
+                    <h3>IPMet/Unesp</h3>
+
+                    <p>
+                        Monitoramento meteorológico regional
+                        e produtos dos radares meteorológicos
+                        do Instituto de Pesquisas Meteorológicas.
+                    </p>
+
+                    <a
+                        href="https://www.ipmetradar.com.br/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-destaque">
+
+                        Acessar IPMet
+
+                    </a>
+
+                </article>
+
+                <article class="radar-fonte-card">
+
+                    <h3>Open-Meteo</h3>
+
+                    <p>
+                        Condições meteorológicas atuais
+                        e previsões para os municípios
+                        do estado de São Paulo.
+                    </p>
+
+                    <a
+                        href="https://open-meteo.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-destaque">
+
+                        Acessar Open-Meteo
+
+                    </a>
+
+                </article>
+
+                <article class="radar-fonte-card">
+
+                    <h3>INMET</h3>
+
+                    <p>
+                        Informações meteorológicas,
+                        previsões e avisos oficiais
+                        do Instituto Nacional de Meteorologia.
+                    </p>
+
+                    <a
+                        href="https://alertas2.inmet.gov.br/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-destaque">
+
+                        Consultar avisos meteorológicos
+
+                    </a>
+
+                </article>
+
+                <article class="radar-fonte-card">
+
+                    <h3>OpenStreetMap</h3>
+
+                    <p>
+                        Base cartográfica utilizada
+                        na visualização geográfica
+                        dos municípios paulistas.
+                    </p>
+
+                    <a
+                        href="https://www.openstreetmap.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-destaque">
+
+                        Acessar OpenStreetMap
+
+                    </a>
+
+                </article>
+
+                <article class="radar-fonte-card">
+
+                    <h3>IBGE</h3>
+
+                    <p>
+                        Referência para identificação
+                        e organização dos municípios
+                        brasileiros.
+                    </p>
+
+                    <a
+                        href="https://www.ibge.gov.br/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-destaque">
+
+                        Acessar IBGE
+
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             AVISO IMPORTANTE
+        ====================================== -->
+
+        <aside class="cartao radar-aviso"
+            aria-labelledby="titulo-aviso">
+
+            <h2 id="titulo-aviso">
+                Aviso importante
+            </h2>
+
+            <p>
+                O Tempo SP é um projeto acadêmico de
+                caráter informativo e educacional.
+                As informações meteorológicas dependem
+                da disponibilidade e da atualização
+                das fontes externas.
+            </p>
+
+            <p>
+                Em situações de eventos meteorológicos
+                severos, acompanhe os avisos oficiais
+                do INMET e da Defesa Civil.
+                Este portal não substitui os sistemas
+                oficiais de alerta e emergência.
+            </p>
+
+            <a
+                href="https://alertas2.inmet.gov.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="botao-secundario">
+
+                Consultar avisos oficiais
+
+            </a>
+
+        </aside>
+
+    </main>
+
+    <!-- =====================================
+         RODAPÉ
+    ====================================== -->
+
+    <footer class="rodape">
+
+        <div class="rodape-container">
+
+            <div class="rodape-marca">
+
+                <h2>Tempo SP</h2>
+
+                <p>
+                    Portal de Monitoramento Meteorológico
+                    do Estado de São Paulo.
+                </p>
+
+                <p>
+                    Informação meteorológica para
+                    os 645 municípios paulistas.
+                </p>
+
+            </div>
+
+            <div class="rodape-links">
+
+                <h2>Navegação</h2>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Página inicial
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="previsao.html">
+                            Previsão do tempo
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="radar.html">
+                            Radar meteorológico
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="radar.html#mapa">
+                            Mapa interativo
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="index.html#sobre">
+                            Sobre o projeto
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="atribuicoes.html">
+                            Atribuições e referências
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="rodape-fontes">
+
+                <h2>Fontes de dados</h2>
+
+                <ul>
+
+                    <li>
+                        <a
+                            href="https://open-meteo.com/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            Open-Meteo
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://www.rainviewer.com/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            RainViewer
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://www.ipmetradar.com.br/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            IPMet/Unesp
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://portal.inmet.gov.br/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            INMET
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://www.openstreetmap.org/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            OpenStreetMap
+
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <div class="rodape-inferior">
+
+            <p>
+
+                &copy; <span id="ano-atual"></span>
+                Tempo SP — Tiago dos Anjos de Oliveira
+
+            </p>
+
+            <p>
+                Projeto acadêmico — WDD 231
+            </p>
+
+            <p id="ultima-modificacao">
+                Última modificação:
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

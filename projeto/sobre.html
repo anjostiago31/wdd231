@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Conheça o Tempo SP, portal de monitoramento meteorológico do estado de São Paulo, suas fontes de informações e seu desenvolvedor.">
+
+    <meta name="author"
+        content="Tiago dos Anjos de Oliveira">
+
+    <meta name="theme-color" content="#0f2742">
+
+    <title>Sobre o projeto | Tempo SP</title>
+
+    <!-- FAVICON -->
+
+    <link rel="icon"
+        href="imagens/favicon.svg"
+        type="image/svg+xml">
+
+    <!-- OPEN GRAPH -->
+
+    <meta property="og:title"
+        content="Sobre o projeto | Tempo SP">
+
+    <meta property="og:description"
+        content="Conheça o portal de monitoramento meteorológico dos 645 municípios do estado de São Paulo.">
+
+    <meta property="og:type" content="website">
+
+    <meta property="og:locale" content="pt_BR">
+
+    <meta property="og:site_name" content="Tempo SP">
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect"
+        href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="css/base.css">
+
+    <link rel="stylesheet" href="css/maior.css">
+
+    <link rel="stylesheet" href="css/sobre.css">
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/menu.js" defer></script>
+
+    <script src="js/ultima_modificacao.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- ACESSIBILIDADE -->
+
+    <a class="pular-conteudo" href="#conteudo">
+        Ir para o conteúdo
+    </a>
+
+    <!-- =====================================
+         CABEÇALHO
+    ====================================== -->
+
+    <header class="cabecalho">
+
+        <div class="cabecalho-container">
+
+            <a href="index.html" class="marca">
+
+                <img
+                    src="imagens/logo.svg"
+                    alt=""
+                    width="64"
+                    height="64">
+
+                <div class="marca-texto">
+
+                    <span class="nome-site">
+                        Tempo SP
+                    </span>
+
+                    <span class="descricao-site">
+                        Portal Meteorológico
+                    </span>
+
+                </div>
+
+            </a>
+
+            <button
+                id="botao-menu"
+                class="botao-menu"
+                type="button"
+                aria-label="Abrir menu de navegação"
+                aria-expanded="false"
+                aria-controls="navegacao">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+            <nav
+                id="navegacao"
+                aria-label="Navegação principal">
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Início
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="previsao.html">
+                            Previsão
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="radar.html">
+                            Radar
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="radar.html#mapa">
+                            Mapa
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="sobre.html"
+                            aria-current="page">
+                            Sobre
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+    <!-- =====================================
+         CONTEÚDO PRINCIPAL
+    ====================================== -->
+
+    <main
+        id="conteudo"
+        class="container pagina-sobre">
+
+        <!-- =================================
+             BANNER
+        ================================== -->
+
+        <section
+            class="sobre-hero"
+            aria-labelledby="titulo-sobre">
+
+            <span class="sobre-etiqueta">
+                Conheça o projeto
+            </span>
+
+            <h1 id="titulo-sobre">
+                Sobre o Tempo SP
+            </h1>
+
+            <p>
+                Tecnologia e informação meteorológica
+                para todo o estado de São Paulo.
+            </p>
+
+        </section>
+
+        <!-- =================================
+             SOBRE O PROJETO
+        ================================== -->
+
+        <section
+            class="cartao sobre-apresentacao"
+            aria-labelledby="titulo-projeto">
+
+            <h2 id="titulo-projeto">
+                Sobre o projeto
+            </h2>
+
+            <p>
+                O Tempo SP é um portal de monitoramento
+                meteorológico desenvolvido para facilitar
+                o acesso às informações sobre as condições
+                do tempo nos 645 municípios do estado
+                de São Paulo.
+            </p>
+
+            <p>
+                A plataforma reúne condições meteorológicas
+                atuais, previsões para os próximos sete dias,
+                imagens de radar de precipitação, mapas
+                interativos e acesso aos alertas oficiais
+                em um único ambiente.
+            </p>
+
+            <p>
+                Seu objetivo é disponibilizar informações
+                de maneira simples, organizada e acessível,
+                auxiliando a população no planejamento
+                de suas atividades cotidianas.
+            </p>
+
+        </section>
+
+        <!-- =================================
+             INDICADORES DE COBERTURA
+        ================================== -->
+
+        <section
+            class="sobre-indicadores"
+            aria-label="Indicadores de cobertura meteorológica">
+
+            <article class="sobre-indicador">
+
+                <strong>645</strong>
+
+                <h2>Municípios</h2>
+
+                <p>
+                    Cobertura de todo o estado
+                    de São Paulo.
+                </p>
+
+            </article>
+
+            <article class="sobre-indicador">
+
+                <strong>20</strong>
+
+                <h2>Municípios em destaque</h2>
+
+                <p>
+                    Informações meteorológicas
+                    na página inicial.
+                </p>
+
+            </article>
+
+            <article class="sobre-indicador">
+
+                <strong>7 dias</strong>
+
+                <h2>Previsão do tempo</h2>
+
+                <p>
+                    Previsões para todos
+                    os municípios paulistas.
+                </p>
+
+            </article>
+
+        </section>
+
+        <!-- =================================
+             FONTES DE INFORMAÇÕES
+        ================================== -->
+
+        <section
+            class="cartao sobre-fontes"
+            aria-labelledby="titulo-fontes">
+
+            <h2 id="titulo-fontes">
+                Fontes de informações
+            </h2>
+
+            <p>
+                O Tempo SP utiliza serviços externos
+                de meteorologia e bases geográficas
+                para disponibilizar suas informações.
+            </p>
+
+            <div class="fontes-grid">
+
+                <article class="fonte-card">
+
+                    <h3>Open-Meteo</h3>
+
+                    <p>
+                        Condições atuais e previsões
+                        meteorológicas.
+                    </p>
+
+                    <a
+                        href="https://open-meteo.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-destaque">
+
+                        Acessar Open-Meteo
+
+                    </a>
+
+                </article>
+
+                <article class="fonte-card">
+
+                    <h3>RainViewer</h3>
+
+                    <p>
+                        Imagens de radar meteorológico
+                        e áreas de precipitação.
+                    </p>
+
+                    <a
+                        href="https://www.rainviewer.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-destaque">
+
+                        Acessar RainViewer
+
+                    </a>
+
+                </article>
+
+                <article class="fonte-card">
+
+                    <h3>IPMet/Unesp</h3>
+
+                    <p>
+                        Referência regional e acesso
+                        ao radar meteorológico oficial.
+                    </p>
+
+                    <a
+                        href="https://www.ipmetradar.com.br/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-destaque">
+
+                        Acessar IPMet
+
+                    </a>
+
+                </article>
+
+                <article class="fonte-card">
+
+                    <h3>INMET</h3>
+
+                    <p>
+                        Informações e alertas
+                        meteorológicos oficiais.
+                    </p>
+
+                    <a
+                        href="https://portal.inmet.gov.br/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-destaque">
+
+                        Acessar INMET
+
+                    </a>
+
+                </article>
+
+                <article class="fonte-card">
+
+                    <h3>IBGE</h3>
+
+                    <p>
+                        Referência para identificação
+                        dos municípios brasileiros.
+                    </p>
+
+                    <a
+                        href="https://www.ibge.gov.br/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-destaque">
+
+                        Acessar IBGE
+
+                    </a>
+
+                </article>
+
+                <article class="fonte-card">
+
+                    <h3>OpenStreetMap</h3>
+
+                    <p>
+                        Base cartográfica utilizada
+                        nos mapas interativos.
+                    </p>
+
+                    <a
+                        href="https://www.openstreetmap.org/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-destaque">
+
+                        Acessar OpenStreetMap
+
+                    </a>
+
+                </article>
+
+            </div>
+
+            <div class="sobre-acoes">
+
+                <a
+                    href="atribuicoes.html"
+                    class="botao">
+
+                    Consultar atribuições completas
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- =================================
+             SOBRE O DESENVOLVEDOR
+        ================================== -->
+
+        <section
+            class="cartao sobre-desenvolvedor"
+            aria-labelledby="titulo-desenvolvedor">
+
+            <h2 id="titulo-desenvolvedor">
+                Sobre o desenvolvedor
+            </h2>
+
+            <div class="desenvolvedor-conteudo">
+
+                <div class="desenvolvedor-perfil">
+
+                    <div
+                        class="desenvolvedor-avatar"
+                        aria-hidden="true">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round">
+
+                            <circle cx="12" cy="8" r="4"/>
+
+                            <path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+
+                        </svg>
+
+                    </div>
+
+                    <h3>
+                        Tiago dos Anjos de Oliveira
+                    </h3>
+
+                    <p>
+                        Desenvolvedor do Tempo SP
+                    </p>
+
+                </div>
+
+                <div class="desenvolvedor-biografia">
+
+                    <p>
+                        Graduado em Comunicação Social,
+                        com habilitação em Jornalismo,
+                        estudante de Análise e Desenvolvimento
+                        de Sistemas na Fatec Garça e de
+                        Engenharia de Software pela
+                        BYU-Pathway Worldwide.
+                    </p>
+
+                    <p>
+                        O Tempo SP foi desenvolvido como
+                        projeto acadêmico individual da
+                        disciplina WDD231, aplicando
+                        conhecimentos de desenvolvimento web,
+                        integração de APIs, acessibilidade
+                        e design responsivo.
+                    </p>
+
+                    <div class="desenvolvedor-formacoes">
+
+                        <span>Jornalismo</span>
+
+                        <span>
+                            Análise e Desenvolvimento de Sistemas
+                        </span>
+
+                        <span>
+                            Engenharia de Software
+                        </span>
+
+                    </div>
+
+                    <div class="sobre-acoes">
+
+                        <a
+                            href="https://github.com/anjostiago31"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="botao">
+
+                            Perfil no GitHub
+
+                        </a>
+
+                        <a
+                            href="planejamento.html"
+                            class="botao">
+
+                            Planejamento do projeto
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="sobre-academico">
+
+                Projeto acadêmico — WDD231 |
+                BYU-Idaho | BYU-Pathway Worldwide | 2026
+
+            </p>
+
+        </section>
+
+        <!-- =================================
+             INFORMAÇÕES IMPORTANTES
+        ================================== -->
+
+        <section
+            class="cartao sobre-aviso"
+            aria-labelledby="titulo-aviso">
+
+            <h2 id="titulo-aviso">
+                Informações importantes
+            </h2>
+
+            <p>
+                O Tempo SP possui caráter informativo
+                e educacional. As previsões são baseadas
+                em modelos meteorológicos e podem
+                apresentar diferenças em relação
+                às condições observadas localmente.
+            </p>
+
+            <p>
+                A disponibilidade das informações
+                depende dos serviços externos.
+                Em situações de risco, consulte
+                os alertas oficiais do INMET
+                e as orientações da Defesa Civil.
+            </p>
+
+            <a
+                href="https://www.defesacivil.sp.gov.br/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-destaque">
+
+                Acessar Defesa Civil de São Paulo
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         RODAPÉ
+    ====================================== -->
+
+    <footer class="rodape">
+
+        <div class="rodape-container">
+
+            <div class="rodape-marca">
+
+                <h2>Tempo SP</h2>
+
+                <p>
+                    Portal de Monitoramento Meteorológico
+                    do Estado de São Paulo.
+                </p>
+
+                <p>
+                    Informações meteorológicas para
+                    os 645 municípios paulistas.
+                </p>
+
+            </div>
+
+            <!-- LINKS ÚTEIS -->
+
+            <div class="rodape-links">
+
+                <h2>Links úteis</h2>
+
+                <ul>
+
+                    <li>
+                        <a href="index.html">
+                            Início
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="previsao.html">
+                            Previsão do tempo
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="radar.html">
+                            Radar meteorológico
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="radar.html#mapa">
+                            Mapa meteorológico
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="sobre.html">
+                            Sobre o projeto
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="atribuicoes.html">
+                            Atribuições
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="planejamento.html">
+                            Planejamento do site
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- FONTES -->
+
+            <div class="rodape-fontes">
+
+                <h2>Fontes de informações</h2>
+
+                <ul>
+
+                    <li>
+                        <a
+                            href="https://open-meteo.com/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            Open-Meteo
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://www.rainviewer.com/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            RainViewer
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://www.ipmetradar.com.br/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            IPMet/Unesp
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://portal.inmet.gov.br/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            INMET
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://www.ibge.gov.br/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            IBGE
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://www.openstreetmap.org/copyright"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            OpenStreetMap
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://leafletjs.com/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            Leaflet
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://github.com/kelvins/municipios-brasileiros"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            Base de municípios brasileiros
+
+                        </a>
+                    </li>
+
+                    <li>
+                        <a
+                            href="https://www.defesacivil.sp.gov.br/"
+                            target="_blank"
+                            rel="noopener noreferrer">
+
+                            Defesa Civil de São Paulo
+
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+        <!-- DIREITOS AUTORAIS -->
+
+        <div class="rodape-inferior">
+
+            <p>
+
+                &copy;
+
+                <span id="ano-atual">2026</span>
+
+                Tempo SP | Tiago dos Anjos de Oliveira
+
+            </p>
+
+            <p>
+                WDD231 | BYU-Idaho | BYU-Pathway Worldwide
+            </p>
+
+            <p>
+
+                Última modificação:
+
+                <span id="ultima-modificacao"></span>
+
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+
+</html>

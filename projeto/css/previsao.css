@@ -1,0 +1,1809 @@
+/* =========================================
+   TEMPO SP - PÁGINA DE PREVISÃO DO TEMPO
+========================================= */
+
+/* =========================================
+   APRESENTAÇÃO DA PÁGINA
+========================================= */
+
+.previsao-hero {
+    margin-bottom: 25px;
+    padding: 25px 20px;
+    background: linear-gradient(135deg, #ffffff, #e3edf9);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.previsao-etiqueta {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 6px 12px;
+    background-color: var(--azul-claro);
+    color: var(--azul-escuro);
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.previsao-hero h1 {
+    margin-bottom: 15px;
+    color: var(--azul-escuro);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.2;
+    overflow-wrap: break-word;
+}
+
+.previsao-hero p {
+    max-width: 850px;
+    margin-bottom: 0;
+    color: var(--texto-secundario);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* =========================================
+   INDICADORES DE COBERTURA
+========================================= */
+
+.previsao-indicadores {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.previsao-indicador {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 22px 15px;
+    background-color: var(--branco);
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--azul-principal);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    text-align: center;
+    transition: var(--transicao);
+}
+
+.previsao-indicador:hover {
+    box-shadow: 0 5px 16px rgba(15, 39, 66, 0.12);
+}
+
+.previsao-indicador strong {
+    display: block;
+    color: var(--azul-principal);
+    font-family: var(--fonte-titulo);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.previsao-indicador span {
+    display: block;
+    margin-top: 8px;
+    color: var(--texto-secundario);
+    font-size: 0.85rem;
+    font-weight: 500;
+    overflow-wrap: break-word;
+}
+
+/* =========================================
+   SEÇÕES E CARTÕES
+========================================= */
+
+.pesquisa-municipios,
+.favoritos,
+.alertas-previsao,
+.aviso-meteorologico {
+    min-width: 0;
+    margin-bottom: 25px;
+}
+
+.secao-cabecalho {
+    margin-bottom: 20px;
+}
+
+.secao-cabecalho h2 {
+    margin-bottom: 8px;
+    color: var(--azul-escuro);
+    overflow-wrap: break-word;
+}
+
+.secao-cabecalho p {
+    margin-bottom: 0;
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* =========================================
+   PESQUISA DE MUNICÍPIOS
+========================================= */
+
+.pesquisa-municipios h2 {
+    margin-bottom: 10px;
+}
+
+.pesquisa-municipios > p {
+    margin-bottom: 20px;
+    color: var(--texto-secundario);
+}
+
+#formulario-pesquisa {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+}
+
+.campo-pesquisa,
+.campo-selecao {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.campo-pesquisa label,
+.campo-selecao label {
+    color: var(--azul-escuro);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+#pesquisa-municipio,
+#selecao-municipio {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px;
+    background-color: var(--branco);
+    color: var(--texto);
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    font-family: var(--fonte-texto);
+    font-size: 1rem;
+    transition: var(--transicao);
+}
+
+#pesquisa-municipio::placeholder {
+    color: #64748b;
+    opacity: 1;
+}
+
+#pesquisa-municipio:hover,
+#selecao-municipio:hover {
+    border-color: var(--azul-principal);
+}
+
+#pesquisa-municipio:focus,
+#selecao-municipio:focus {
+    border-color: var(--azul-principal);
+    outline: 3px solid rgba(21, 101, 192, 0.2);
+    outline-offset: 1px;
+}
+
+#selecao-municipio {
+    cursor: pointer;
+}
+
+#selecao-municipio:disabled,
+#pesquisa-municipio:disabled {
+    background-color: var(--fundo);
+    cursor: not-allowed;
+}
+
+/* =========================================
+   BOTÕES DE PESQUISA
+========================================= */
+
+.acoes-pesquisa {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.acoes-pesquisa .botao,
+.acoes-pesquisa .botao-secundario {
+    width: 100%;
+    min-height: 44px;
+    text-align: center;
+}
+
+/* =========================================
+   MENSAGENS DE PESQUISA
+========================================= */
+
+.mensagem-pesquisa,
+.mensagem-previsao {
+    margin: 15px 0;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.mensagem-pesquisa:empty,
+.mensagem-previsao:empty {
+    display: none;
+}
+
+.mensagem-erro {
+    padding: 15px;
+    background-color: #fef2f2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #b91c1c;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.mensagem-sucesso {
+    padding: 12px;
+    background-color: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid #166534;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.mensagem-carregamento {
+    padding: 15px;
+    background-color: var(--azul-claro);
+    color: var(--azul-escuro);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* =========================================
+   RESULTADOS DA PESQUISA
+========================================= */
+
+.resultados-pesquisa {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.resultados-pesquisa:empty {
+    display: none;
+}
+
+.resultados-pesquisa > p {
+    grid-column: 1 / -1;
+}
+
+.resultado-municipio {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-width: 0;
+    padding: 12px 15px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    transition: var(--transicao);
+}
+
+.resultado-municipio:hover {
+    background-color: var(--azul-claro);
+    border-color: var(--azul-principal);
+}
+
+.resultado-municipio strong {
+    display: block;
+    color: var(--azul-escuro);
+    font-size: 0.95rem;
+}
+
+.resultado-municipio span {
+    color: var(--texto-secundario);
+    font-size: 0.8rem;
+}
+
+.resultado-municipio button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 20px;
+    background-color: var(--azul-principal);
+    color: var(--branco);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-family: var(--fonte-texto);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transicao);
+}
+
+.resultado-municipio button:not(:disabled):hover {
+    background-color: var(--azul-hover);
+    color: var(--branco);
+}
+
+.resultado-municipio button:disabled {
+    background-color: #64748b;
+    color: var(--branco);
+    cursor: not-allowed;
+}
+
+/* =========================================
+   MUNICÍPIOS FAVORITOS
+========================================= */
+
+.lista-favoritos {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+}
+
+.lista-favoritos > p {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+    padding: 15px;
+    background-color: var(--fundo);
+    color: var(--texto-secundario);
+    border: 1px dashed #94a3b8;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.favorito-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 15px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    transition: var(--transicao);
+}
+
+.favorito-card:hover {
+    border-color: var(--azul-principal);
+}
+
+.favorito-card h3 {
+    margin-bottom: 4px;
+    color: var(--azul-escuro);
+    font-size: 1rem;
+    overflow-wrap: break-word;
+}
+
+.favorito-card p {
+    margin-bottom: 0;
+    color: var(--texto-secundario);
+    font-size: 0.8rem;
+}
+
+.favorito-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.favorito-acoes .botao,
+.favorito-acoes .botao-secundario {
+    flex: 1;
+    min-height: 44px;
+    font-size: 1rem;
+}
+
+.remover-favorito {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 20px;
+    background-color: #ffffff;
+    color: #991b1b;
+    border: 1px solid #dc2626;
+    border-radius: 6px;
+    font-family: var(--fonte-texto);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+    cursor: pointer;
+    transition: var(--transicao);
+}
+
+.remover-favorito:hover {
+    background-color: #fee2e2;
+}
+
+/* =========================================
+   PAINEL DE PREVISÃO
+========================================= */
+
+.painel-previsao {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+    min-width: 0;
+    margin-bottom: 25px;
+}
+
+.painel-previsao[hidden] {
+    display: none;
+}
+
+.painel-previsao > * {
+    min-width: 0;
+}
+
+.painel-previsao > .mensagem-previsao {
+    margin: 0;
+}
+
+/* =========================================
+   CABEÇALHO DO MUNICÍPIO
+========================================= */
+
+.municipio-cabecalho {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    border-left: 5px solid var(--azul-principal);
+}
+
+.municipio-identificacao {
+    min-width: 0;
+}
+
+.municipio-etiqueta {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 5px 10px;
+    background-color: var(--azul-claro);
+    color: var(--azul-escuro);
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+#municipio-nome {
+    margin-bottom: 8px;
+    color: var(--azul-escuro);
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    overflow-wrap: break-word;
+}
+
+#municipio-localizacao {
+    margin-bottom: 12px;
+    color: var(--texto-secundario);
+    font-size: 0.95rem;
+}
+
+.municipio-coordenadas {
+    margin-bottom: 5px;
+    color: var(--texto-secundario);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+}
+
+.municipio-coordenadas span {
+    color: var(--azul-escuro);
+    font-weight: 700;
+}
+
+/* =========================================
+   AÇÕES DO MUNICÍPIO
+========================================= */
+
+.municipio-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.municipio-acoes .botao,
+.municipio-acoes .botao-secundario {
+    width: 100%;
+    min-height: 44px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+#botao-favorito[aria-pressed="true"] {
+    background-color: #fef3c7;
+    color: #78350f;
+    border: 1px solid #b7791f;
+}
+
+#botao-favorito[aria-pressed="true"]:hover {
+    background-color: #fde68a;
+    color: #78350f;
+}
+
+#atualizar-previsao:disabled,
+#botao-favorito:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   CONDIÇÕES METEOROLÓGICAS ATUAIS
+========================================= */
+
+.condicoes-atuais .secao-cabecalho {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.condicoes-atuais .secao-cabecalho h2 {
+    margin-bottom: 0;
+}
+
+.fonte-dados {
+    display: inline-block;
+    padding: 5px 12px;
+    background-color: #dcfce7;
+    color: #166534;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.condicoes-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+}
+
+/* =========================================
+   TEMPERATURA PRINCIPAL
+========================================= */
+
+.clima-principal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 25px 15px;
+    background: linear-gradient(160deg, #f1f7ff, #e3edf9);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.clima-principal img {
+    display: block;
+    width: 120px;
+    height: 120px;
+    margin-bottom: 10px;
+    object-fit: contain;
+}
+
+.temperatura-principal {
+    margin: 0;
+    color: var(--azul-escuro);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+#condicao-atual {
+    margin: 10px 0;
+    color: var(--texto-secundario);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.sensacao-principal {
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: 0.85rem;
+}
+
+.sensacao-principal strong {
+    color: var(--azul-escuro);
+}
+
+/* =========================================
+   DETALHES METEOROLÓGICOS
+========================================= */
+
+.detalhes-meteorologicos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    min-width: 0;
+    margin: 0;
+}
+
+.detalhe-clima {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 15px 12px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+}
+
+.detalhe-clima dt {
+    margin-bottom: 8px;
+    color: var(--texto-secundario);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+}
+
+.detalhe-clima dd {
+    margin: 0;
+    color: var(--azul-escuro);
+    font-family: var(--fonte-titulo);
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: break-word;
+}
+
+.ultima-atualizacao {
+    margin: 20px 0 0;
+    padding-top: 15px;
+    color: var(--texto-secundario);
+    border-top: 1px solid var(--borda);
+    font-size: 0.8rem;
+}
+
+/* =========================================
+   INFORMAÇÕES SOLARES
+========================================= */
+
+.painel-solar h2 {
+    margin-bottom: 20px;
+}
+
+.solar-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+}
+
+.solar-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 20px 15px;
+    background-color: #fffbeb;
+    border: 1px solid #f5d78e;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.solar-card img {
+    display: block;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 12px;
+    object-fit: contain;
+}
+
+.solar-card h3 {
+    margin-bottom: 8px;
+    color: #78350f;
+    font-size: 0.9rem;
+}
+
+.solar-card strong {
+    color: #78350f;
+    font-family: var(--fonte-titulo);
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   PREVISÃO PARA AS PRÓXIMAS 24 HORAS
+========================================= */
+
+.lista-previsao-horaria {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    min-width: 0;
+}
+
+.lista-previsao-horaria > p {
+    grid-column: 1 / -1;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+}
+
+.hora-previsao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: 15px 8px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    text-align: center;
+    transition: var(--transicao);
+}
+
+.hora-previsao:hover {
+    background-color: var(--azul-claro);
+    border-color: var(--azul-principal);
+}
+
+.hora-previsao h3 {
+    margin-bottom: 5px;
+    color: var(--azul-escuro);
+    font-size: 0.85rem;
+}
+
+.hora-previsao img {
+    width: 48px;
+    height: 48px;
+    margin: 8px 0;
+    object-fit: contain;
+}
+
+.hora-previsao p {
+    margin: 5px 0;
+    color: var(--texto-secundario);
+    font-size: 0.75rem;
+    overflow-wrap: break-word;
+}
+
+.hora-temperatura {
+    color: var(--azul-escuro);
+    font-family: var(--fonte-titulo);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.hora-chuva {
+    color: var(--azul-principal);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.hora-vento {
+    color: var(--texto-secundario);
+    font-size: 0.75rem;
+}
+
+/* =========================================
+   PREVISÃO PARA OS PRÓXIMOS SETE DIAS
+========================================= */
+
+.lista-previsao-semanal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    min-width: 0;
+}
+
+.lista-previsao-semanal > p {
+    grid-column: 1 / -1;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+}
+
+.dia-previsao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: 18px 10px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    text-align: center;
+    transition: var(--transicao);
+}
+
+.dia-previsao:hover {
+    background-color: var(--azul-claro);
+    border-color: var(--azul-principal);
+}
+
+.dia-previsao h3 {
+    margin-bottom: 5px;
+    color: var(--azul-escuro);
+    font-size: 0.95rem;
+}
+
+.data-previsao {
+    color: var(--texto-secundario);
+    font-size: 0.75rem;
+}
+
+.dia-previsao img {
+    width: 60px;
+    height: 60px;
+    margin: 12px 0;
+    object-fit: contain;
+}
+
+.dia-previsao p {
+    margin: 5px 0;
+    font-size: 0.8rem;
+    overflow-wrap: break-word;
+}
+
+.condicao-dia {
+    min-height: 35px;
+    color: var(--texto-secundario);
+    font-size: 0.8rem;
+}
+
+/* =========================================
+   TEMPERATURAS MÁXIMAS E MÍNIMAS
+========================================= */
+
+.temperaturas-dia {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 12px;
+    font-family: var(--fonte-titulo);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.temperatura-maxima {
+    color: #b91c1c;
+}
+
+.temperatura-minima {
+    color: #1554a0;
+}
+
+.chuva-dia {
+    color: var(--azul-principal);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.detalhes-dia {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 5px;
+    width: 100%;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--borda);
+    color: var(--texto-secundario);
+    font-size: 0.75rem;
+}
+
+/* =========================================
+   GRÁFICOS METEOROLÓGICOS
+========================================= */
+
+.grafico-temperaturas,
+.grafico-precipitacao {
+    min-width: 0;
+}
+
+.grafico-temperaturas h2,
+.grafico-precipitacao h2 {
+    margin-bottom: 10px;
+}
+
+.grafico-temperaturas > p,
+.grafico-precipitacao > p {
+    margin-bottom: 20px;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.grafico-container {
+    min-width: 0;
+    min-height: 180px;
+    padding: 10px;
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+}
+
+.grafico-container > p {
+    margin: 20px 0;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.grafico-container svg {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+
+/* =========================================
+   LEGENDA DO GRÁFICO
+========================================= */
+
+.grafico-legenda {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.grafico-legenda span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--texto);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.legenda-maxima::before,
+.legenda-minima::before {
+    content: "";
+    display: inline-block;
+    width: 22px;
+    height: 4px;
+    border-radius: 3px;
+}
+
+.legenda-maxima::before {
+    background-color: #b91c1c;
+}
+
+.legenda-minima::before {
+    background-color: #1554a0;
+}
+
+/* =========================================
+   ELEMENTOS DO GRÁFICO SVG
+========================================= */
+
+.grafico-eixo {
+    stroke: #64748b;
+    stroke-width: 1;
+}
+
+.grafico-grade {
+    stroke: #cbd5e1;
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+}
+
+.grafico-texto {
+    fill: var(--texto-secundario);
+    font-family: var(--fonte-texto);
+    font-size: 12px;
+}
+
+.grafico-linha-maxima {
+    fill: none;
+    stroke: #b91c1c;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.grafico-linha-minima {
+    fill: none;
+    stroke: #1554a0;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.grafico-ponto-maxima {
+    fill: #b91c1c;
+    stroke: #ffffff;
+    stroke-width: 2;
+}
+
+.grafico-ponto-minima {
+    fill: #1554a0;
+    stroke: #ffffff;
+    stroke-width: 2;
+}
+
+/* =========================================
+   GRÁFICO DE PRECIPITAÇÃO
+========================================= */
+
+.precipitacao-barras {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    align-items: end;
+    gap: 5px;
+    min-width: 0;
+    padding: 15px 0;
+}
+
+.precipitacao-coluna {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.precipitacao-valor {
+    color: var(--azul-escuro);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.precipitacao-area {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 160px;
+}
+
+.precipitacao-barra {
+    width: 70%;
+    max-width: 50px;
+    background: linear-gradient(180deg, #42a5f5, #1565c0);
+    border-radius: 5px 5px 0 0;
+    transition: height 0.4s ease;
+}
+
+.precipitacao-dia {
+    color: var(--texto-secundario);
+    font-size: 0.7rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* =========================================
+   TABELA ACESSÍVEL DOS GRÁFICOS
+========================================= */
+
+.tabela-meteorologica {
+    width: 100%;
+    margin-top: 15px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 0.8rem;
+}
+
+.tabela-meteorologica caption {
+    margin-bottom: 10px;
+    color: var(--azul-escuro);
+    font-weight: 700;
+    text-align: left;
+}
+
+.tabela-meteorologica th,
+.tabela-meteorologica td {
+    padding: 8px 5px;
+    border-bottom: 1px solid var(--borda);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.tabela-meteorologica th {
+    background-color: var(--azul-claro);
+    color: var(--azul-escuro);
+    font-weight: 700;
+}
+
+.tabela-meteorologica tbody tr:nth-child(even) {
+    background-color: var(--fundo);
+}
+
+/* =========================================
+   ALERTAS METEOROLÓGICOS OFICIAIS
+========================================= */
+
+.alertas-previsao {
+    background-color: #fffbeb;
+    border: 1px solid #f5d78e;
+    border-left: 5px solid #b7791f;
+}
+
+.alertas-previsao h2 {
+    margin-bottom: 12px;
+    color: #854d0e;
+}
+
+.alertas-previsao p {
+    margin-bottom: 20px;
+    color: #713f12;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.alertas-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.alertas-acoes .botao,
+.alertas-acoes .botao-secundario {
+    width: 100%;
+    min-height: 44px;
+    text-align: center;
+}
+
+/* =========================================
+   AVISO SOBRE OS DADOS METEOROLÓGICOS
+========================================= */
+
+.aviso-meteorologico {
+    border-left: 4px solid var(--azul-principal);
+}
+
+.aviso-meteorologico h2 {
+    margin-bottom: 15px;
+    color: var(--azul-escuro);
+    font-size: 1.15rem;
+}
+
+.aviso-meteorologico p {
+    margin-bottom: 15px;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.aviso-meteorologico .link-destaque {
+    display: inline-block;
+    color: var(--azul-principal);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.aviso-meteorologico .link-destaque:hover {
+    color: var(--azul-escuro);
+}
+
+/* =========================================
+   ACESSIBILIDADE E NAVEGAÇÃO POR TECLADO
+========================================= */
+
+.pesquisa-municipios button:focus-visible,
+.pesquisa-municipios a:focus-visible,
+.favoritos button:focus-visible,
+.favoritos a:focus-visible,
+.municipio-acoes button:focus-visible,
+.alertas-acoes a:focus-visible,
+.aviso-meteorologico a:focus-visible {
+    outline: 3px solid var(--azul-principal);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   ESTADO DE CARREGAMENTO
+========================================= */
+
+.painel-previsao[aria-busy="true"] {
+    cursor: progress;
+}
+
+.carregando {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    color: var(--texto-secundario);
+    font-size: 0.9rem;
+}
+
+.carregando::before {
+    content: "";
+    display: block;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border: 3px solid var(--borda);
+    border-top-color: var(--azul-principal);
+    border-radius: 50%;
+    animation: girar-carregamento 0.8s linear infinite;
+}
+
+@keyframes girar-carregamento {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   CELULARES COM TELAS PEQUENAS
+========================================= */
+
+@media screen and (max-width: 359px) {
+
+    .previsao-hero {
+        padding: 20px 15px;
+    }
+
+    .detalhes-meteorologicos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .previsao-indicador strong {
+        font-size: 1.8rem;
+    }
+
+    .temperatura-principal {
+        font-size: 2.5rem;
+    }
+
+    .precipitacao-barras {
+        gap: 3px;
+    }
+
+    .precipitacao-valor,
+    .precipitacao-dia {
+        font-size: 0.65rem;
+    }
+
+    .grafico-container {
+        padding: 5px;
+    }
+}
+
+/* =========================================
+   CELULARES MAIORES
+========================================= */
+
+@media screen and (min-width: 420px) {
+
+    .previsao-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lista-previsao-semanal {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media screen and (min-width: 600px) {
+
+    .previsao-hero {
+        padding: 35px 30px;
+    }
+
+    .previsao-indicadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .previsao-indicador {
+        padding: 25px 20px;
+    }
+
+    .previsao-indicador strong {
+        font-size: 2.3rem;
+    }
+
+    #formulario-pesquisa {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .acoes-pesquisa {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .acoes-pesquisa .botao,
+    .acoes-pesquisa .botao-secundario {
+        width: auto;
+    }
+
+    .resultados-pesquisa {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lista-favoritos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .municipio-acoes {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .municipio-acoes .botao,
+    .municipio-acoes .botao-secundario {
+        width: auto;
+    }
+
+    .condicoes-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    }
+
+    .solar-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .lista-previsao-horaria {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .lista-previsao-semanal {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .grafico-container {
+        padding: 20px;
+    }
+
+    .precipitacao-barras {
+        gap: 12px;
+    }
+
+    .precipitacao-area {
+        height: 200px;
+    }
+
+    .precipitacao-valor,
+    .precipitacao-dia {
+        font-size: 0.85rem;
+    }
+
+    .alertas-acoes {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .alertas-acoes .botao,
+    .alertas-acoes .botao-secundario {
+        width: auto;
+    }
+}
+
+/* =========================================
+   DESKTOP
+========================================= */
+
+@media screen and (min-width: 900px) {
+
+    .previsao-hero {
+        padding: 40px;
+    }
+
+    .previsao-hero p {
+        font-size: 1.05rem;
+    }
+
+    .previsao-indicadores {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .previsao-indicador {
+        padding: 28px 20px;
+    }
+
+    .previsao-indicador strong {
+        font-size: 2.5rem;
+    }
+
+    #formulario-pesquisa {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: end;
+        gap: 20px;
+    }
+
+    .resultados-pesquisa {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .lista-favoritos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .municipio-cabecalho {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+    }
+
+    .municipio-identificacao {
+        flex: 1;
+    }
+
+    .municipio-acoes {
+        flex-shrink: 0;
+        flex-direction: column;
+        width: auto;
+    }
+
+    .municipio-acoes .botao,
+    .municipio-acoes .botao-secundario {
+        width: 100%;
+    }
+
+    .condicoes-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+        gap: 25px;
+    }
+
+    .detalhes-meteorologicos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .clima-principal {
+        padding: 30px 20px;
+    }
+
+    .clima-principal img {
+        width: 140px;
+        height: 140px;
+    }
+
+    .detalhe-clima {
+        padding: 18px 15px;
+    }
+
+    .detalhe-clima dd {
+        font-size: 1.2rem;
+    }
+
+    .lista-previsao-horaria {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .lista-previsao-semanal {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .painel-previsao {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .municipio-cabecalho,
+    .mensagem-previsao,
+    .condicoes-atuais,
+    .painel-solar,
+    .previsao-horaria,
+    .previsao-semanal {
+        grid-column: 1 / -1;
+    }
+
+    .grafico-temperaturas,
+    .grafico-precipitacao {
+        grid-column: auto;
+    }
+
+    .grafico-container {
+        min-height: 220px;
+    }
+}
+
+/* =========================================
+   MONITORES GRANDES
+========================================= */
+
+@media screen and (min-width: 1200px) {
+
+    .previsao-hero {
+        padding: 45px;
+    }
+
+    .previsao-indicador strong {
+        font-size: 2.7rem;
+    }
+
+    .lista-favoritos {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .lista-previsao-horaria {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+
+    .lista-previsao-semanal {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    .detalhes-meteorologicos {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .solar-card {
+        padding: 25px 20px;
+    }
+
+    .solar-card strong {
+        font-size: 1.8rem;
+    }
+
+    .municipio-acoes {
+        flex-direction: row;
+    }
+
+    .municipio-acoes .botao,
+    .municipio-acoes .botao-secundario {
+        width: auto;
+    }
+
+    .precipitacao-area {
+        height: 220px;
+    }
+}
+
+/* =========================================
+   PREFERÊNCIA POR MOVIMENTO REDUZIDO
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .previsao-hero,
+    .previsao-hero *,
+    .previsao-indicadores,
+    .previsao-indicadores *,
+    .pesquisa-municipios,
+    .pesquisa-municipios *,
+    .favoritos,
+    .favoritos *,
+    .painel-previsao,
+    .painel-previsao *,
+    .alertas-previsao,
+    .alertas-previsao *,
+    .aviso-meteorologico,
+    .aviso-meteorologico * {
+        animation: none;
+        transition: none;
+        scroll-behavior: auto;
+    }
+
+    .carregando::before {
+        animation: none;
+    }
+}
+
+/* =========================================
+   COMPLEMENTOS DA INTEGRAÇÃO JAVASCRIPT
+========================================= */
+
+.painel-previsao [hidden] {
+    display: none !important;
+}
+
+.painel-previsao {
+    scroll-margin-top: 25px;
+}
+
+#formulario-pesquisa button:disabled,
+.municipio-acoes button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.mensagem-pesquisa.mensagem-erro,
+.mensagem-previsao.mensagem-erro {
+    color: #991b1b;
+}
+
+.resultado-municipio > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   TEMPO SP - BANNER DA PREVISÃO
+========================================= */
+
+.previsao-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+    background: var(--branco, #ffffff);
+    border: 1px solid var(--borda, #dbe3ec);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+    margin-bottom: 28px;
+}
+
+/* =========================================
+   CONTEÚDO DO BANNER
+========================================= */
+
+.previsao-hero-conteudo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 28px 24px;
+}
+
+.previsao-hero-conteudo .previsao-etiqueta {
+    display: inline-block;
+    width: fit-content;
+    max-width: 100%;
+    padding: 8px 14px;
+    margin-bottom: 18px;
+    border-radius: 30px;
+    background: var(--azul-claro, #e3edf9);
+    color: var(--azul-escuro, #0f2742);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.previsao-hero-conteudo h1 {
+    margin: 0 0 18px;
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--azul-escuro, #0f2742);
+}
+
+.previsao-hero-conteudo p {
+    margin: 0 0 24px;
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--texto-secundario, #526174);
+}
+
+.previsao-hero-conteudo .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    text-decoration: none;
+}
+
+/* =========================================
+   IMAGEM DO BANNER
+========================================= */
+
+.previsao-banner {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 0;
+    background: var(--azul-claro, #e3edf9);
+}
+
+.previsao-banner img {
+    display: block;
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* =========================================
+   BANNER - TABLETS
+========================================= */
+
+@media (min-width: 600px) {
+
+    .previsao-hero-conteudo {
+        padding: 36px;
+    }
+
+    .previsao-hero-conteudo h1 {
+        font-size: 2.5rem;
+    }
+
+    .previsao-banner img {
+        height: 320px;
+    }
+}
+
+/* =========================================
+   BANNER - COMPUTADORES
+========================================= */
+
+@media (min-width: 900px) {
+
+    .previsao-hero {
+        grid-template-columns:
+            minmax(0, 1.05fr)
+            minmax(0, 0.95fr);
+        grid-template-rows: auto;
+        align-items: stretch;
+        min-height: 380px;
+    }
+
+    .previsao-hero-conteudo {
+        grid-column: 1;
+        grid-row: 1;
+        padding: 44px;
+    }
+
+    .previsao-hero-conteudo h1 {
+        font-size: 2.8rem;
+    }
+
+    .previsao-hero-conteudo p {
+        font-size: 1.05rem;
+    }
+
+    .previsao-banner {
+        grid-column: 2;
+        grid-row: 1;
+        min-height: 380px;
+    }
+
+    .previsao-banner img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+/* =========================================
+   BANNER - TELAS GRANDES
+========================================= */
+
+@media (min-width: 1200px) {
+
+    .previsao-hero {
+        min-height: 420px;
+    }
+
+    .previsao-hero-conteudo {
+        padding: 48px;
+    }
+
+    .previsao-hero-conteudo h1 {
+        font-size: 3rem;
+    }
+
+    .previsao-banner {
+        min-height: 420px;
+    }
+}

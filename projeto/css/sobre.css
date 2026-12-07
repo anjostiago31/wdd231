@@ -1,0 +1,586 @@
+/* =========================================
+   TEMPO SP - PÁGINA SOBRE
+========================================= */
+
+.pagina-sobre {
+    min-width: 0;
+}
+
+.pagina-sobre > section {
+    margin-bottom: 24px;
+}
+
+.pagina-sobre p {
+    overflow-wrap: break-word;
+}
+
+/* =========================================
+   BANNER INSTITUCIONAL
+========================================= */
+
+.sobre-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    min-height: 200px;
+    padding: 30px 25px;
+
+    background: linear-gradient(
+        120deg,
+        #0f2742,
+        #104f96
+    );
+
+    color: var(--branco);
+
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+}
+
+.sobre-etiqueta {
+    display: inline-block;
+
+    margin-bottom: 12px;
+    padding: 6px 12px;
+
+    background-color: rgba(255, 255, 255, 0.14);
+    color: var(--branco);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.sobre-hero h1 {
+    margin-bottom: 12px;
+
+    color: var(--branco);
+
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    line-height: 1.2;
+}
+
+.sobre-hero p {
+    max-width: 700px;
+    margin-bottom: 0;
+
+    color: #e2e8f0;
+
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* =========================================
+   SOBRE O PROJETO
+========================================= */
+
+.sobre-apresentacao {
+    min-width: 0;
+}
+
+.sobre-apresentacao h2 {
+    margin-bottom: 15px;
+}
+
+.sobre-apresentacao p {
+    margin-bottom: 12px;
+
+    color: var(--texto-secundario);
+    line-height: 1.8;
+}
+
+.sobre-apresentacao p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   INDICADORES DE COBERTURA
+========================================= */
+
+.sobre-indicadores {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr);
+
+    gap: 15px;
+}
+
+.sobre-indicador {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    padding: 22px 15px;
+
+    background-color: var(--branco);
+
+    border: 1px solid var(--borda);
+    border-top: 4px solid var(--azul-principal);
+    border-radius: var(--raio);
+
+    box-shadow: var(--sombra);
+
+    text-align: center;
+}
+
+.sobre-indicador strong {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--azul-principal);
+
+    font-family: var(--fonte-titulo);
+    font-size: 2.3rem;
+    font-weight: 700;
+    line-height: 1.2;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.sobre-indicador h2 {
+    margin-bottom: 8px;
+
+    font-size: 1rem;
+}
+
+.sobre-indicador p {
+    margin-bottom: 0;
+
+    color: var(--texto-secundario);
+
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+/* =========================================
+   FONTES DE INFORMAÇÕES
+========================================= */
+
+.sobre-fontes {
+    min-width: 0;
+}
+
+.sobre-fontes > h2 {
+    margin-bottom: 12px;
+}
+
+.sobre-fontes > p {
+    margin-bottom: 20px;
+
+    color: var(--texto-secundario);
+    line-height: 1.7;
+}
+
+.fontes-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr);
+
+    gap: 15px;
+}
+
+.fonte-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+    padding: 18px;
+
+    background-color: var(--fundo);
+
+    border: 1px solid var(--borda);
+    border-left: 3px solid var(--azul-principal);
+    border-radius: 6px;
+}
+
+.fonte-card h3 {
+    margin-bottom: 8px;
+
+    color: var(--azul-escuro);
+
+    font-size: 1.05rem;
+    overflow-wrap: break-word;
+}
+
+.fonte-card p {
+    margin-bottom: 10px;
+
+    color: var(--texto-secundario);
+
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.fonte-card .link-destaque {
+    margin-top: auto;
+
+    font-size: 0.85rem;
+    overflow-wrap: break-word;
+}
+
+/* =========================================
+   BOTÕES E AÇÕES
+========================================= */
+
+.sobre-acoes {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.sobre-acoes .botao {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* =========================================
+   SOBRE O DESENVOLVEDOR
+========================================= */
+
+.sobre-desenvolvedor {
+    min-width: 0;
+}
+
+.sobre-desenvolvedor > h2 {
+    margin-bottom: 20px;
+}
+
+.desenvolvedor-conteudo {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr);
+
+    gap: 20px;
+}
+
+.desenvolvedor-perfil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    padding: 20px;
+
+    background-color: var(--fundo);
+
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+
+    text-align: center;
+}
+
+/* AVATAR */
+
+.desenvolvedor-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 110px;
+    height: 110px;
+
+    margin-bottom: 15px;
+
+    background-color: var(--azul-claro);
+    color: var(--azul-principal);
+
+    border: 4px solid var(--branco);
+    border-radius: 50%;
+
+    box-shadow: var(--sombra);
+
+    overflow: hidden;
+}
+
+.desenvolvedor-avatar svg {
+    display: block;
+
+    width: 55px;
+    height: 55px;
+}
+
+/* FOTO DO DESENVOLVEDOR */
+
+.desenvolvedor-avatar img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.desenvolvedor-perfil h3 {
+    margin-bottom: 8px;
+
+    color: var(--azul-escuro);
+
+    font-size: 1.1rem;
+    overflow-wrap: break-word;
+}
+
+.desenvolvedor-perfil p {
+    margin-bottom: 0;
+
+    color: var(--texto-secundario);
+
+    font-size: 0.85rem;
+}
+
+/* BIOGRAFIA */
+
+.desenvolvedor-biografia {
+    min-width: 0;
+}
+
+.desenvolvedor-biografia p {
+    margin-bottom: 12px;
+
+    color: var(--texto-secundario);
+
+    line-height: 1.8;
+}
+
+/* FORMAÇÕES ACADÊMICAS */
+
+.desenvolvedor-formacoes {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 15px;
+}
+
+.desenvolvedor-formacoes span {
+    max-width: 100%;
+
+    padding: 6px 10px;
+
+    background-color: var(--azul-claro);
+    color: var(--azul-escuro);
+
+    border-radius: 5px;
+
+    font-size: 0.75rem;
+    font-weight: 500;
+
+    overflow-wrap: break-word;
+}
+
+/* CONTEXTO ACADÊMICO */
+
+.sobre-academico {
+    margin: 20px 0 0;
+    padding-top: 15px;
+
+    color: var(--texto-secundario);
+
+    border-top: 1px solid var(--borda);
+
+    font-size: 0.8rem;
+    text-align: center;
+}
+
+/* =========================================
+   INFORMAÇÕES IMPORTANTES
+========================================= */
+
+.sobre-aviso {
+    min-width: 0;
+
+    border-left: 4px solid var(--azul-principal);
+}
+
+.sobre-aviso h2 {
+    margin-bottom: 12px;
+
+    color: var(--azul-escuro);
+
+    font-size: 1.15rem;
+}
+
+.sobre-aviso p {
+    margin-bottom: 12px;
+
+    color: var(--texto-secundario);
+
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.sobre-aviso .link-destaque {
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+.pagina-sobre a:focus-visible {
+    outline: 3px solid #e59b15;
+    outline-offset: 4px;
+}
+
+/* =========================================
+   DISPOSITIVOS MÓVEIS PEQUENOS
+========================================= */
+
+@media screen and (max-width: 359px) {
+
+    .sobre-hero {
+        min-height: 180px;
+        padding: 25px 18px;
+    }
+
+    .sobre-hero h1 {
+        font-size: 1.7rem;
+    }
+
+    .sobre-indicador {
+        padding: 18px 12px;
+    }
+
+    .fonte-card {
+        padding: 15px;
+    }
+
+    .desenvolvedor-perfil {
+        padding: 18px 15px;
+    }
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media screen and (min-width: 600px) {
+
+    .sobre-hero {
+        min-height: 220px;
+        padding: 35px;
+    }
+
+    .sobre-indicadores {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .fontes-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .sobre-acoes .botao {
+        width: auto;
+    }
+
+    .desenvolvedor-conteudo {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1.6fr);
+    }
+}
+
+/* =========================================
+   DESKTOP
+========================================= */
+
+@media screen and (min-width: 900px) {
+
+    .sobre-hero {
+        min-height: 240px;
+        padding: 40px;
+    }
+
+    .sobre-hero p {
+        font-size: 1.05rem;
+    }
+
+    .pagina-sobre > .cartao {
+        padding: 25px;
+    }
+
+    .sobre-indicadores {
+        gap: 20px;
+    }
+
+    .sobre-indicador {
+        padding: 25px 20px;
+    }
+
+    .sobre-indicador strong {
+        font-size: 2.6rem;
+    }
+
+    .fontes-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 18px;
+    }
+
+    .desenvolvedor-conteudo {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 2fr);
+
+        gap: 25px;
+    }
+
+    .desenvolvedor-avatar {
+        width: 130px;
+        height: 130px;
+    }
+
+    .desenvolvedor-avatar svg {
+        width: 65px;
+        height: 65px;
+    }
+}
+
+/* =========================================
+   MONITORES GRANDES
+========================================= */
+
+@media screen and (min-width: 1200px) {
+
+    .sobre-hero {
+        padding: 45px;
+    }
+
+    .sobre-indicador strong {
+        font-size: 2.8rem;
+    }
+}
+
+/* =========================================
+   PREFERÊNCIA POR MOVIMENTO REDUZIDO
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pagina-sobre,
+    .pagina-sobre * {
+        animation: none;
+        transition: none;
+        scroll-behavior: auto;
+    }
+}

@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Radar IPMet | Tempo SP</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #0f2742;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .radar {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #00000015;
+        }
+
+        .radar-imagens {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        #imagem-radar {
+            width: 100%;
+            max-width: 750px;
+            min-width: 0;
+            height: auto;
+        }
+
+        #escala-radar {
+            width: 90px;
+            height: auto;
+        }
+
+        button {
+            background: #1565c0;
+            color: white;
+            border: none;
+            padding: 14px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 15px 0;
+        }
+
+        button:hover {
+            background: #104f96;
+        }
+
+        #status-radar {
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .radar {
+                padding: 10px;
+            }
+
+            .radar-imagens {
+                gap: 5px;
+            }
+
+            #imagem-radar {
+                width: calc(100% - 65px);
+            }
+
+            #escala-radar {
+                width: 60px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main>
+
+        <h1>Radar Meteorológico</h1>
+
+        <p>IPMet/Unesp — PPI Composto</p>
+
+        <section class="radar">
+
+            <h2>Monitoramento de precipitação</h2>
+
+            <div class="radar-imagens">
+
+                <img
+                    id="imagem-radar"
+                    alt="Imagem meteorológica dos radares do IPMet"
+                    width="500"
+                    height="420">
+
+                <img
+                    id="escala-radar"
+                    src="https://www.ipmetradar.com.br/ipmet_html/radar/escala.gif"
+                    alt="Escala de refletividade em dBZ"
+                    width="115"
+                    height="253">
+
+            </div>
+
+            <button id="atualizar-radar" type="button">
+                Atualizar radar
+            </button>
+
+            <p id="status-radar" role="status"></p>
+
+            <p id="ultima-atualizacao"></p>
+
+            <p>
+                Fonte:
+                <a
+                    href="https://www.ipmetradar.com.br/2imagemRadar.php"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    IPMet/Unesp
+                </a>
+            </p>
+
+            <small>
+                Atualização automática da consulta
+                a cada 7 minutos e 30 segundos.
+            </small>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        const URL_RADAR =
+            "https://www.ipmetradar.com.br/ipmet_html/radar/nova.jpg";
+
+        const INTERVALO = 450000;
+
+        const imagem = document.getElementById(
+            "imagem-radar"
+        );
+
+        const status = document.getElementById(
+            "status-radar"
+        );
+
+        const atualizacao = document.getElementById(
+            "ultima-atualizacao"
+        );
+
+        const botao = document.getElementById(
+            "atualizar-radar"
+        );
+
+        function atualizarRadar() {
+
+            status.textContent =
+                "Consultando radar meteorológico...";
+
+            status.style.color = "#1565c0";
+
+            botao.disabled = true;
+
+            imagem.src =
+                `${URL_RADAR}?${Date.now()}`;
+
+        }
+
+        imagem.addEventListener("load", () => {
+
+            status.textContent =
+                "Imagem do radar carregada com sucesso.";
+
+            status.style.color = "#166534";
+
+            atualizacao.textContent =
+                "Última consulta: " +
+                new Date().toLocaleString("pt-BR", {
+                    timeZone: "America/Sao_Paulo"
+                });
+
+            botao.disabled = false;
+
+        });
+
+        imagem.addEventListener("error", () => {
+
+            status.textContent =
+                "Não foi possível carregar a imagem do radar.";
+
+            status.style.color = "#b91c1c";
+
+            botao.disabled = false;
+
+        });
+
+        botao.addEventListener(
+            "click",
+            atualizarRadar
+        );
+
+        atualizarRadar();
+
+        setInterval(
+            atualizarRadar,
+            INTERVALO
+        );
+
+    </script>
+
+</body>
+
+</html>
